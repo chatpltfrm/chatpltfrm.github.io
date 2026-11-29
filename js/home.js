@@ -23,18 +23,18 @@
     });
   });
 
-  // Go allows at most 10 users and fades out above that, as on Stackfield
+  // Essential allows at most 10 users and fades out above that, as on Stackfield
   var usersSelect = document.getElementById('tl_users');
-  var goPlan = document.querySelector('[data-max-users]');
+  var essentialPlan = document.querySelector('[data-max-users]');
 
   var cloudPlans = document.getElementById('tl_plans_cloud');
   var largePlans = document.getElementById('tl_large');
   var billing = document.querySelector('.tl_billing');
 
-  function updateGoPlan() {
-    var isInactive = Number(usersSelect.value) > Number(goPlan.getAttribute('data-max-users'));
-    goPlan.classList.toggle('tl_plan_inactive', isInactive);
-    goPlan.querySelector('.tl_plan_limit').hidden = !isInactive;
+  function updateEssentialPlan() {
+    var isInactive = Number(usersSelect.value) > Number(essentialPlan.getAttribute('data-max-users'));
+    essentialPlan.classList.toggle('tl_plan_inactive', isInactive);
+    essentialPlan.querySelector('.tl_plan_limit').hidden = !isInactive;
 
     // "100+" swaps the plans for a contact box, as on Stackfield
     var isLarge = usersSelect.value === '100+';
@@ -44,8 +44,8 @@
   }
 
   // Browsers may restore the previous choice on reload
-  usersSelect.addEventListener('change', updateGoPlan);
-  updateGoPlan();
+  usersSelect.addEventListener('change', updateEssentialPlan);
+  updateEssentialPlan();
 
   // Yearly / monthly billing switch: on means monthly
   var billingSwitch = document.getElementById('tl_billing');
