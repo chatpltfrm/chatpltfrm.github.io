@@ -1,18 +1,27 @@
+/* Manrope by Mikhail Sharanda, SIL Open Font License 1.1 (fonts/OFL-Manrope.txt) */
 @font-face {
-  font-family: "Plus Jakarta Sans";
+  font-family: "Manrope";
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 200 800;
   font-display: swap;
-  src: url(/fonts/plus-jakarta-sans-latin-ext.woff2) format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  src: url(/fonts/manrope-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
 }
 @font-face {
-  font-family: "Plus Jakarta Sans";
+  font-family: "Manrope";
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 200 800;
   font-display: swap;
-  src: url(/fonts/plus-jakarta-sans-latin.woff2) format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url(/fonts/manrope-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+/* Geist Mono by Vercel, SIL Open Font License 1.1 (fonts/OFL-Geist.txt) */
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/fonts/geist-mono-variable.woff2) format("woff2");
 }
 
 :root,
@@ -63,7 +72,7 @@ body {
   margin: 0;
   background: var(--tl-bg);
   color: var(--tl-text);
-  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   font-size: 16px;
   line-height: 24px;
 }
@@ -94,30 +103,30 @@ p { margin: 0; }
 
 .tl_wrap {
   width: 100%;
-  max-width: 1120px;
+  max-width: 1312px;
   margin: 0 auto;
   padding: 0 16px;
 }
 @media (min-width: 768px) {
   .tl_wrap { padding: 0 32px; }
 }
+@media (min-width: 1024px) {
+  .tl_wrap { padding: 0 48px; }
+}
 
-/* Navigation */
+/* Navigation: no bar, just the page; links in mono with an underline */
 
 .tl_nav {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: color-mix(in srgb, var(--tl-nav-bg) 88%, transparent);
-  border-bottom: 1px solid var(--tl-line);
-  -webkit-backdrop-filter: saturate(1.6) blur(12px);
-  backdrop-filter: saturate(1.6) blur(12px);
+  position: relative;
+  z-index: 30;
 }
 .tl_nav_inner {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
-  gap: 24px;
-  height: 64px;
+  gap: 16px;
+  height: 80px;
 }
 .tl_brand,
 .tl_brand:hover {
@@ -141,27 +150,31 @@ p { margin: 0; }
   margin-right: -2px;
 }
 .tl_nav_links {
-  display: none;
-  gap: 24px;
-  margin-left: clamp(24px, 5vw, 64px);
+  display: flex;
+  gap: 16px;
+  margin-left: auto;
+}
+@media (min-width: 600px) {
+  .tl_nav_inner,
+  .tl_nav_links { gap: 24px; }
 }
 .tl_nav_link,
 .tl_nav_link:hover {
-  color: var(--tl-text);
+  padding-bottom: 3px;
+  border-bottom: 1px solid currentColor;
+  color: var(--tl-accent);
+  font-family: var(--tl-mono);
   font-size: 15px;
   font-weight: 500;
-  line-height: 20px;
+  line-height: 1;
+  transition: color .3s ease;
 }
-.tl_nav_link:hover { color: var(--tl-fg); }
-@media (min-width: 600px) {
-  .tl_nav_links { display: flex; }
-}
+.tl_nav_link:hover { color: var(--tl-accent-hover); }
 
 /* Language menu: current language, globe and chevron, as on Stackfield */
 .tl_lang {
   position: relative;
-  margin-left: auto;
-  margin-right: 12px;
+  margin-right: -8px;
 }
 .tl_lang_btn {
   display: flex;
@@ -229,23 +242,25 @@ p { margin: 0; }
   font-weight: 600;
 }
 
-/* Buttons */
+/* Buttons: square-ish, mono label */
 
 .tl_btn,
 .tl_btn:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 44px;
-  padding: 0 20px;
+  height: 40px;
+  padding: 0 24px;
   border: 1px solid var(--tl-line);
-  border-radius: 10px;
+  border-radius: 4px;
   background: var(--tl-surface);
   color: var(--tl-fg);
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 20px;
+  font-family: var(--tl-mono);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
   white-space: nowrap;
+  transition: background-color .3s ease, border-color .3s ease, opacity .3s ease;
 }
 .tl_btn:hover { border-color: var(--tl-muted); }
 .tl_btn_primary,
@@ -263,8 +278,8 @@ p { margin: 0; }
 .tl_btn_arrow { gap: 8px; }
 .tl_btn_arrow_icon {
   flex: none;
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
@@ -283,61 +298,70 @@ p { margin: 0; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 16px 0;
-  border-top: 1px solid var(--tl-line);
+  gap: 24px;
+  padding: 20px 0;
+  border-top: 0.5px solid var(--tl-rule);
 }
-.tl_status_row:last-child { border-bottom: 1px solid var(--tl-line); }
+.tl_status_row:first-child { padding-top: 0; border-top: 0; }
+@media (min-width: 1024px) {
+  .tl_status_row:first-child { padding-top: 12px; }
+}
+.tl_status_row:last-child { border-bottom: 0.5px solid var(--tl-rule); }
 .tl_status_name {
   color: var(--tl-fg);
+  font-size: 16px;
   font-weight: 700;
+  line-height: 24px;
 }
 .tl_status_desc {
   color: var(--tl-muted);
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 15px;
+  line-height: 22px;
 }
 .tl_badge {
   flex: none;
   padding: 3px 12px;
   border: 1px solid var(--tl-line);
-  border-radius: 999px;
+  border-radius: 4px;
   background: var(--tl-surface);
   color: var(--tl-muted);
-  font-size: 13px;
-  font-weight: 600;
+  font-family: var(--tl-mono);
+  font-size: 12px;
+  font-weight: 500;
   line-height: 20px;
   white-space: nowrap;
+}
+.tl_badge_ok {
+  border-color: color-mix(in srgb, var(--tl-success) 45%, transparent);
+  background: color-mix(in srgb, var(--tl-success) 12%, transparent);
+  color: var(--tl-fg);
 }
 
 /* Pricing */
 
+/* Tabs read like the nav links */
 .tl_tabs {
   display: flex;
-  width: fit-content;
-  margin: 0 auto 32px;
-  padding: 4px;
-  border: 1px solid var(--tl-line);
-  border-radius: 12px;
-  background: var(--tl-bg-soft);
+  gap: 24px;
+  margin: 0 0 20px;
 }
 .tl_tab {
-  height: 40px;
-  padding: 0 22px;
+  padding: 0 0 3px;
   border: 0;
-  border-radius: 9px;
+  border-bottom: 1px solid transparent;
   background: transparent;
-  color: var(--tl-text);
-  font: inherit;
+  color: var(--tl-muted);
+  font-family: var(--tl-mono);
   font-size: 15px;
-  font-weight: 600;
-  line-height: 20px;
+  font-weight: 500;
+  line-height: 1;
   cursor: pointer;
+  transition: color .2s ease;
 }
+.tl_tab:hover { color: var(--tl-fg); }
 .tl_tab[aria-selected="true"] {
-  background: var(--tl-surface);
-  color: var(--tl-fg);
-  box-shadow: 0 1px 3px rgba(20, 32, 43, 0.12);
+  border-bottom-color: currentColor;
+  color: var(--tl-accent);
 }
 .tl_controls {
   display: flex;
@@ -425,7 +449,7 @@ p { margin: 0; }
   max-width: 760px;
   margin: 0 auto;
   border: 1px solid var(--tl-line);
-  border-radius: 16px;
+  border-radius: 4px;
   background: var(--tl-surface);
 }
 @media (min-width: 680px) {
@@ -540,7 +564,7 @@ p { margin: 0; }
   margin: 48px auto 0;
   padding: 24px;
   border: 1px solid var(--tl-line);
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--tl-bg-soft);
   color: var(--tl-text);
   font-size: 15px;
@@ -665,23 +689,17 @@ html .tl-skin-light .tl_theme_icon:last-of-type { stroke: var(--tl-muted); }
 
 /* Home layout, after agenticcommerce.dev: a 12-column grid, sections that
    open on a hairline rule with the heading right under it, muted labels
-   over body copy, and a soft accent glow behind the
-   pricing. Scoped to .tl_home so the Security page keeps its own look. */
+   over body copy, and a soft accent glow behind the pricing. */
 
 :root,
 .tl-skin-light {
-  --tl-mono: "SFMono-Regular", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
+  --tl-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --tl-rule: #14202b;
   --tl-glow: #deedfa;
 }
 html.tl-dark {
   --tl-rule: #c3ccd5;
   --tl-glow: #16304a;
-}
-
-.tl_home .tl_wrap { max-width: 1312px; }
-@media (min-width: 1024px) {
-  .tl_home .tl_wrap { padding: 0 48px; }
 }
 
 .tl_grid {
@@ -703,39 +721,8 @@ html.tl-dark {
   border-top: 0.5px solid var(--tl-rule);
 }
 
-/* Navigation: no bar, just the page; links in mono with an underline */
-.tl_home .tl_nav {
-  position: static;
-  background: transparent;
-  border-bottom: 0;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-.tl_home .tl_nav_inner { height: 80px; gap: 16px; }
-/* With the theme switch in the footer, the links fit beside the brand even on phones */
-.tl_home .tl_nav_links { display: flex; gap: 16px; margin-left: auto; }
-@media (min-width: 600px) {
-  .tl_home .tl_nav_inner { gap: 24px; }
-  .tl_home .tl_nav_links { gap: 24px; }
-}
-.tl_home .tl_lang { margin-left: 0; margin-right: -8px; }
-.tl_home .tl_nav_link,
-.tl_home .tl_nav_link:hover {
-  border-bottom: 1px solid currentColor;
-  color: var(--tl-accent);
-  font-family: var(--tl-mono);
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1;
-  padding-bottom: 3px;
-  transition: color .3s ease;
-}
-.tl_home .tl_nav_link:hover { color: var(--tl-accent-hover); }
-
 /* Phone menu: below 600px the links and language menu fold into a two-bar
    button that opens a full-screen panel under the header */
-.tl_home .tl_nav { position: relative; z-index: 30; }
-.tl_home .tl_nav_inner { position: relative; z-index: 1; }
 .tl_menu_btn {
   display: none;
   flex: none;
@@ -797,25 +784,12 @@ html.tl-dark {
 .tl_menu_lang_option[aria-current] { color: var(--tl-fg); font-weight: 600; }
 .tl-menu-open { overflow: hidden; }
 @media (max-width: 599px) {
-  .tl_home .tl_nav_links,
-  .tl_home .tl_lang { display: none; }
+  .tl_nav_links,
+  .tl_lang { display: none; }
   .tl_menu_btn { display: flex; }
 }
 @media (min-width: 600px) {
   .tl_menu { display: none; }
-}
-
-/* Buttons: square-ish, mono label */
-.tl_home .tl_btn,
-.tl_home .tl_btn:hover {
-  height: 40px;
-  padding: 0 24px;
-  border-radius: 4px;
-  font-family: var(--tl-mono);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1;
-  transition: background-color .3s ease, border-color .3s ease, opacity .3s ease;
 }
 
 /* Hero: left-aligned, title and lead read as one statement */
@@ -825,6 +799,24 @@ html.tl-dark {
 }
 @media (min-width: 1024px) {
   .tl_ac_hero { padding: 124px 0 188px; }
+}
+/* The homepage hero lost a sentence when the tagline became the headline.
+   Its bottom padding gains that height back, so the next section still
+   starts below the fold exactly where it did before. */
+@media (max-width: 419px) {
+  .tl_ac_hero:not(.tl_ac_hero_page) { padding-bottom: 144px; }
+}
+@media (min-width: 420px) and (max-width: 639px) {
+  .tl_ac_hero:not(.tl_ac_hero_page) { padding-bottom: 116px; }
+}
+@media (min-width: 640px) and (max-width: 767px) {
+  .tl_ac_hero:not(.tl_ac_hero_page) { padding-bottom: 122px; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .tl_ac_hero:not(.tl_ac_hero_page) { padding-bottom: 170px; }
+}
+@media (min-width: 1024px) {
+  .tl_ac_hero:not(.tl_ac_hero_page) { padding-bottom: 234px; }
 }
 .tl_ac_title {
   grid-column: 1 / -1;
@@ -934,35 +926,7 @@ html.tl-dark {
   text-transform: uppercase;
 }
 
-/* Tabs read like the nav links; the panel is see-through so the glow shows */
-.tl_home .tl_tabs {
-  gap: 24px;
-  width: auto;
-  margin: 0 0 20px;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-}
-.tl_home .tl_tab {
-  height: auto;
-  padding: 0 0 3px;
-  border-bottom: 1px solid transparent;
-  border-radius: 0;
-  color: var(--tl-muted);
-  font-family: var(--tl-mono);
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1;
-  transition: color .2s ease;
-}
-.tl_home .tl_tab:hover { color: var(--tl-fg); }
-.tl_home .tl_tab[aria-selected="true"] {
-  border-bottom-color: currentColor;
-  background: none;
-  box-shadow: none;
-  color: var(--tl-accent);
-}
+/* The panel is see-through so the glow shows */
 .tl_panel {
   padding: 32px 16px;
   border: 1px solid var(--tl-line);
@@ -973,8 +937,6 @@ html.tl-dark {
 @media (min-width: 768px) {
   .tl_panel { padding: 56px 32px; }
 }
-.tl_home .tl_plans,
-.tl_home .tl_large_box { border-radius: 4px; }
 
 /* Three facts under the panel, as see-through cards over the glow */
 .tl_band_cards {
@@ -1113,8 +1075,8 @@ html.tl-dark {
   line-height: 28px;
 }
 .tl_compare_price .tl_plan_currency { margin-top: 2px; font-size: 12px; line-height: 16px; }
-.tl_home .tl_btn_small,
-.tl_home .tl_btn_small:hover {
+.tl_btn_small,
+.tl_btn_small:hover {
   height: 32px;
   padding: 0 12px;
   font-size: 12px;
@@ -1229,29 +1191,6 @@ html.tl-dark {
 }
 
 /* Certifications: the FAQ's rules, with a status tag on the right */
-.tl_home .tl_status_row {
-  gap: 24px;
-  padding: 20px 0;
-  border-top: 0.5px solid var(--tl-rule);
-}
-.tl_home .tl_status_row:first-child { padding-top: 0; border-top: 0; }
-@media (min-width: 1024px) {
-  .tl_home .tl_status_row:first-child { padding-top: 12px; }
-}
-.tl_home .tl_status_row:last-child { border-bottom: 0.5px solid var(--tl-rule); }
-.tl_home .tl_status_name { font-size: 16px; line-height: 24px; }
-.tl_home .tl_status_desc { font-size: 15px; line-height: 22px; }
-.tl_home .tl_badge_ok {
-  border-color: color-mix(in srgb, var(--tl-success) 45%, transparent);
-  background: color-mix(in srgb, var(--tl-success) 12%, transparent);
-  color: var(--tl-fg);
-}
-.tl_home .tl_badge {
-  border-radius: 4px;
-  font-family: var(--tl-mono);
-  font-size: 12px;
-  font-weight: 500;
-}
 .tl_ac_note {
   margin-top: 24px;
   color: var(--tl-muted);
@@ -1280,4 +1219,4 @@ html.tl-dark {
   .tl_ac_cta_lead { font-size: 16px; line-height: 24px; }
 }
 .tl_ac_cta .tl_ac_actions { margin-top: 24px; }
-.tl_home .tl_btn_arrow_icon { width: 14px; height: 14px; }
+
