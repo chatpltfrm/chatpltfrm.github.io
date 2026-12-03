@@ -894,23 +894,16 @@ html.tl-dark {
   .tl_ac_feature .tl_ac_label { white-space: nowrap; }
 }
 
-/* Pricing band: a soft glow of the accent that fades out to the page on
-   every side, so the band has no hard edges */
+/* Pricing band: a soft glow of the accent, faded out to the page colour at
+   the top and bottom so it never meets the page on a line. Plain gradients
+   only: masks and backdrop blur make the browser repaint slowly after the
+   tab comes back, which shows as blank areas while scrolling. */
 .tl_band {
-  position: relative;
-  isolation: isolate;
   margin: 0 0 88px;
   padding: 64px 0;
-}
-/* The glow is masked top and bottom so it never meets the page on a line */
-.tl_band::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(90% 75% at 40% 40%, var(--tl-glow), transparent 100%);
-  -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
-  mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
+  background:
+    linear-gradient(var(--tl-bg), transparent 30%, transparent 70%, var(--tl-bg)),
+    radial-gradient(90% 75% at 40% 40%, var(--tl-glow), transparent 100%);
 }
 @media (min-width: 768px) {
   .tl_band { margin-bottom: 136px; padding: 96px 0; }
@@ -926,7 +919,7 @@ html.tl-dark {
   text-transform: uppercase;
 }
 
-/* Tabs read like the nav links; the panel is frosted so the glow shows through */
+/* Tabs read like the nav links; the panel is see-through so the glow shows */
 .tl_home .tl_tabs {
   gap: 24px;
   width: auto;
@@ -960,8 +953,6 @@ html.tl-dark {
   border: 1px solid var(--tl-line);
   border-radius: 4px;
   background: color-mix(in srgb, var(--tl-bg) 55%, transparent);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
   color: var(--tl-text);
 }
 @media (min-width: 768px) {
@@ -970,7 +961,7 @@ html.tl-dark {
 .tl_home .tl_plans,
 .tl_home .tl_large_box { border-radius: 4px; }
 
-/* Three facts under the frame, as frosted cards over the glow */
+/* Three facts under the panel, as see-through cards over the glow */
 .tl_band_cards {
   row-gap: 16px;
   margin-top: 32px;
@@ -981,8 +972,6 @@ html.tl-dark {
   border: 1px solid var(--tl-line);
   border-radius: 4px;
   background: color-mix(in srgb, var(--tl-bg) 60%, transparent);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
 }
 @media (min-width: 1024px) {
   .tl_band_card { grid-column: span 4; }
@@ -1014,8 +1003,7 @@ html.tl-dark {
 @media (min-width: 1024px) {
   .tl_ac_hero_page { padding: 96px 0 48px; }
 }
-.tl_band_page { padding-top: 0; }
-.tl_band_page::before { content: none; }
+.tl_band_page { padding-top: 0; background: none; }
 .tl_compare_head {
   display: flex;
   flex-wrap: wrap;
