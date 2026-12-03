@@ -31,13 +31,7 @@
   <link href="/css/home.css" rel="stylesheet" media="screen">
 </head>
 
-<body>
-  <svg width="0" height="0" class="tl_sr" aria-hidden="true">
-    <symbol id="i-telegraf2" viewBox="-2 -2 20 20"><g fill="none" stroke="currentColor" stroke-width="0.94"><path d="M11 11 5 5"/><circle cx="3.5" cy="3.5" r="1.75"/><circle cx="3.5" cy="12.5" r="1.75"/><circle cx="12.5" cy="12.5" r="1.75"/><path stroke-width="0.66" stroke-linecap="round" stroke-linejoin="round" d="M11.15 2.875a1.35 1.35 0 1 1 2.7 0c0 1-1.7 1.7-2.85 2.6h3.5"/></g></symbol>
-    <symbol id="i-shield-lock" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2.8 26.2 6.6v8.6c0 6.4-4.3 11.2-10.2 14C10.1 26.4 5.8 21.6 5.8 15.2V6.6z"/><rect x="10.8" y="13.4" width="10.4" height="8.2" rx="1.6"/><path d="M13 13.4v-2.1a3 3 0 0 1 6 0v2.1"/></g><circle cx="16" cy="17.5" r="1.2"/></symbol>
-    <symbol id="i-section" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" transform="translate(16 16) scale(1.18) translate(-16 -16)"><path d="M20.9 9.2C20.6 6.6 18.8 5.1 16.2 5.1 13.6 5.1 11.6 6.4 11.6 8.1 11.6 10.2 14.1 11 16.6 11.9 19.3 12.9 21.5 14 21.5 16.3 21.5 18.1 20.2 19.6 17.8 20.6"/><path d="M11.1 22.8C11.4 25.4 13.2 26.9 15.8 26.9 18.4 26.9 20.4 25.6 20.4 23.9 20.4 21.8 17.9 21 15.4 20.1 12.7 19.1 10.5 18 10.5 15.7 10.5 13.9 11.8 12.4 14.2 11.4"/></g></symbol>
-    <symbol id="i-server" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="16" cy="8.5" rx="10" ry="3.5"/><path d="M6 8.5v15c0 1.9 4.5 3.5 10 3.5s10-1.6 10-3.5v-15"/><path d="M6 16c0 1.9 4.5 3.5 10 3.5s10-1.6 10-3.5"/></g></symbol>
-  </svg>
+<body class="tl_home">
 
   <div class="tl_page_wrap">
     <header class="tl_nav">
@@ -54,201 +48,215 @@
             <a href="/en/" hreflang="en" lang="en" class="tl_lang_option">English</a>
           </div>
         </details>
-        <button id="theme-toggle" class="tl-theme-toggle" aria-label="Ganti tema terang/gelap">
-          <span class="tl-ic tl-ic-sun">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          </span>
-          <span class="tl-ic tl-ic-moon">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          </span>
-        </button>
       </div>
     </header>
 
     <main>
-      <section class="tl_hero">
-        <div class="tl_wrap">
-          <h1 class="tl_hero_title">Platform komunikasi yang aman untuk tim dan pelanggan Anda</h1>
-          <p class="tl_hero_lead">Ideal untuk badan pemerintahan, bank, universitas, dan semua orang.</p>
-          <div class="tl_hero_actions">
-            <a href="https://web.telegraf.chat" class="tl_btn tl_btn_primary">Coba gratis 14 hari</a>
+      <section class="tl_ac_hero">
+        <div class="tl_wrap tl_grid">
+          <h1 class="tl_ac_title">Platform komunikasi yang aman untuk tim dan pelanggan Anda <span class="tl_ac_title_muted">Ideal untuk badan pemerintahan, universitas, dan semua orang.</span></h1>
+          <div class="tl_ac_actions">
+            <a href="https://app.telegraf.chat" class="tl_btn tl_btn_primary">Coba gratis 14 hari</a>
             <a href="#harga" class="tl_btn">Lihat harga</a>
           </div>
-
         </div>
       </section>
 
-      <section class="tl_section tl_section_soft tl_section_fade" id="keamanan">
+      <div class="tl_wrap"><hr class="tl_rule"></div>
+      <section class="tl_ac_features" id="keamanan">
         <div class="tl_wrap">
-          <div class="tl_section_head">
-            <p class="tl_eyebrow">Fitur</p>
-            <h2 class="tl_section_title">Dedikasi pada data yang sensitif &amp; AI</h2>
-          </div>
-          <div class="tl_security">
-            <div class="tl_security_item">
-              <svg class="tl_icon" aria-hidden="true"><use href="#i-shield-lock"/></svg>
-              <h3 class="tl_security_title">Enkripsi AES-256 di setiap koneksi</h3>
+          <h2 class="tl_sr">Fitur: dedikasi pada data yang sensitif &amp; Ai</h2>
+          <div class="tl_grid">
+            <div class="tl_ac_feature">
+              <h3 class="tl_ac_label">Enkripsi</h3>
+              <p class="tl_ac_body">Setiap koneksi antara perangkat Anda dan Telegraf dienkripsi dengan AES-256.</p>
             </div>
-            <div class="tl_security_item">
-              <svg class="tl_icon" aria-hidden="true"><use href="#i-server"/></svg>
-              <h3 class="tl_security_title">Pilihan on-premise</h3>
+            <div class="tl_ac_feature">
+              <h3 class="tl_ac_label">On-premise</h3>
+              <p class="tl_ac_body">Jalankan Telegraf di server Anda sendiri, sehingga data tidak keluar dari jaringan Anda.</p>
             </div>
-            <div class="tl_security_item">
-              <svg class="tl_icon" aria-hidden="true"><use href="#i-section"/></svg>
-              <h3 class="tl_security_title">Sesuai dengan UU Pelindungan Data Pribadi</h3>
+            <div class="tl_ac_feature">
+              <h3 class="tl_ac_label">Komitmen</h3>
+              <p class="tl_ac_body">Data layanan Cloud disimpan di server di Indonesia, pada penyedia lokal, bukan AWS, Google Cloud, atau Azure.</p>
             </div>
-            <div class="tl_security_item">
-              <svg class="tl_icon" aria-hidden="true"><use href="#i-telegraf2"/></svg>
-              <h3 class="tl_security_title">Telegraf<sup>2</sup> untuk agentic workflow</h3>
+            <div class="tl_ac_feature">
+              <h3 class="tl_ac_label">Telegraf<sup>2</sup></h3>
+              <p class="tl_ac_body">Pesan, berkas, dan data akun pelanggan berbayar layanan Cloud tidak digunakan untuk melatih model Ai.</p>
             </div>
           </div>
-          <p class="tl_security_more"><a href="/security/" class="tl_btn tl_btn_dark tl_btn_arrow">Pelajari lebih lanjut mengenai keamanan <svg class="tl_btn_arrow_icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></p>
         </div>
       </section>
 
-      <section class="tl_section" id="harga">
+      <section class="tl_band" id="harga">
         <div class="tl_wrap">
-          <div class="tl_section_head tl_section_head_label">
-            <h2 class="tl_eyebrow">Harga</h2>
-          </div>
-
+          <h2 class="tl_band_title">Harga</h2>
           <div class="tl_tabs" role="tablist" aria-label="Pilihan layanan">
             <button class="tl_tab" role="tab" id="tab-cloud" aria-controls="plan-cloud" aria-selected="true">Cloud</button>
             <button class="tl_tab" role="tab" id="tab-onprem" aria-controls="plan-onprem" aria-selected="false" tabindex="-1">On-premise</button>
           </div>
+          <div class="tl_panel">
+            <div role="tabpanel" id="plan-cloud" aria-labelledby="tab-cloud">
+              <div class="tl_controls">
+                <label class="tl_users"><span class="tl_users_label">Jumlah pengguna</span>
+                  <select class="tl_users_select" id="tl_users">
+                    <option value="5" selected>5</option>
+                    <option value="10">10</option>
+                    <option value="20">20</option>
+                    <option value="40">40</option>
+                    <option value="60">60</option>
+                    <option value="80">80</option>
+                    <option value="100">100</option>
+                    <option value="100+">100+</option>
+                  </select>
+                </label>
+                <div class="tl_billing">
+                  <span class="tl_billing_option tl_billing_option_active" id="tl_billing_yearly">Tahunan (HEMAT 17%)</span>
+                  <button class="tl_switch" id="tl_billing" role="switch" aria-checked="false" aria-labelledby="tl_billing_monthly"></button>
+                  <span class="tl_billing_option" id="tl_billing_monthly">Bulanan</span>
+                </div>
+              </div>
+              <div class="tl_plans" id="tl_plans_cloud">
+                <div class="tl_plan" data-max-users="10">
+                  <h3 class="tl_plan_name">Essential</h3>
+                  <p class="tl_plan_price"><span class="tl_plan_currency">Rp</span><span data-yearly="75.000" data-monthly="90.000">75.000</span></p>
+                  <p class="tl_plan_unit">per pengguna / bulan</p>
+                  <p class="tl_plan_unit" data-yearly="(pembayaran tahunan)" data-monthly="(pembayaran bulanan)">(pembayaran tahunan)</p>
+                  <div class="tl_plan_cta">
+                    <a href="https://app.telegraf.chat" class="tl_btn tl_btn_dark tl_btn_block">Coba gratis 14 hari</a>
+                    <p class="tl_plan_limit" hidden>Paket ini hanya tersedia untuk maksimal 10 pengguna.</p>
+                  </div>
+                  <ul class="tl_checks">
+                    <li class="tl_check tl_check_strong">Maks. 3 tim</li>
+                    <li class="tl_check tl_check_strong">Maks. 10 pengguna</li>
+                    <li class="tl_check">Chat tim</li>
+                    <li class="tl_check">DMs</li>
+                    <li class="tl_check">Polling</li>
+                    <li class="tl_check">Kotak masuk omnichannel</li>
+                    <li class="tl_check">Penyimpanan file</li>
+                  </ul>
+                </div>
 
-          <div role="tabpanel" id="plan-cloud" aria-labelledby="tab-cloud">
-            <div class="tl_controls">
-              <label class="tl_users"><span class="tl_users_label">Jumlah pengguna</span>
-                <select class="tl_users_select" id="tl_users">
-                  <option value="5" selected>5</option>
-                  <option value="10">10</option>
-                  <option value="20">20</option>
-                  <option value="40">40</option>
-                  <option value="60">60</option>
-                  <option value="80">80</option>
-                  <option value="100">100</option>
-                  <option value="100+">100+</option>
-                </select>
-              </label>
-              <div class="tl_billing">
-                <span class="tl_billing_option tl_billing_option_active" id="tl_billing_yearly">Tahunan (HEMAT 17%)</span>
-                <button class="tl_switch" id="tl_billing" role="switch" aria-checked="false" aria-labelledby="tl_billing_monthly"></button>
-                <span class="tl_billing_option" id="tl_billing_monthly">Bulanan</span>
+                <div class="tl_plan">
+                  <h3 class="tl_plan_name">Business+</h3>
+                  <p class="tl_plan_price"><span class="tl_plan_currency">Rp</span><span data-yearly="99.000" data-monthly="120.000">99.000</span></p>
+                  <p class="tl_plan_unit">per pengguna / bulan</p>
+                  <p class="tl_plan_unit" data-yearly="(pembayaran tahunan)" data-monthly="(pembayaran bulanan)">(pembayaran tahunan)</p>
+                  <div class="tl_plan_cta">
+                    <a href="https://app.telegraf.chat" class="tl_btn tl_btn_dark tl_btn_block">Coba gratis 14 hari</a>
+                  </div>
+                  <ul class="tl_checks">
+                    <li class="tl_check tl_check_strong">Tim tanpa batas</li>
+                    <li class="tl_check tl_check_strong">Pengguna tanpa batas</li>
+                    <li class="tl_check">Chat tim</li>
+                    <li class="tl_check">DMs</li>
+                    <li class="tl_check">Polling</li>
+                    <li class="tl_check">Kotak masuk omnichannel</li>
+                    <li class="tl_check">Penyimpanan file</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="tl_large" id="tl_large" hidden>
+                <h3 class="tl_large_title">Tentu saja, paket untuk jumlah pengguna yang lebih besar juga tersedia</h3>
+                <div class="tl_large_box">
+                  <p class="tl_large_head">Hubungi kami</p>
+                  <p><a href="https://wa.me/6281298219323?text=Halo%2C%20saya%20tertarik%20dengan%20Telegraf%20untuk%20lebih%20dari%20100%20pengguna."
+                    target="_blank" rel="noopener" class="tl_large_link">WhatsApp: +62 812 9821 9323</a></p>
+                  <p><a href="mailto:support@telegraf.chat" class="tl_large_link">support@telegraf.chat</a></p>
+                </div>
               </div>
             </div>
-            <div class="tl_plans" id="tl_plans_cloud">
-              <div class="tl_plan" data-max-users="10">
-                <h3 class="tl_plan_name">Essential</h3>
-                <p class="tl_plan_price"><span class="tl_plan_currency">Rp</span><span data-yearly="75.000" data-monthly="90.000">75.000</span></p>
-                <p class="tl_plan_unit">per pengguna dan bulan</p>
-                <p class="tl_plan_unit" data-yearly="(pembayaran tahunan)" data-monthly="(pembayaran bulanan)">(pembayaran tahunan)</p>
-                <div class="tl_plan_cta">
-                  <a href="https://web.telegraf.chat" class="tl_btn tl_btn_dark tl_btn_block">Coba gratis 14 hari</a>
-                  <p class="tl_plan_limit" hidden>Paket ini hanya tersedia untuk maksimal 10 pengguna.</p>
+            <div role="tabpanel" id="plan-onprem" aria-labelledby="tab-onprem" hidden>
+              <div class="tl_plans tl_plans_single">
+                <div class="tl_plan">
+                  <h3 class="tl_plan_name">On-premise</h3>
+                  <p class="tl_plan_price"><span class="tl_plan_currency">Rp</span>200.000</p>
+                  <p class="tl_plan_unit">per pengguna / bulan</p>
+                  <p class="tl_plan_unit">(pembayaran tahunan)</p>
+                  <div class="tl_plan_cta">
+                    <a href="https://wa.me/6281298219323?text=Halo%2C%20saya%20tertarik%20dengan%20Telegraf%20On-premise."
+                      target="_blank" rel="noopener" class="tl_btn tl_btn_dark tl_btn_block">Hubungi kami</a>
+                  </div>
+                  <ul class="tl_checks">
+                    <li class="tl_check tl_check_strong">Minimum 100 pengguna</li>
+                    <li class="tl_check tl_check_strong">Semua fitur Business+</li>
+                    <li class="tl_check">Dipasang di server Anda</li>
+                    <li class="tl_check">Data tidak keluar dari jaringan Anda</li>
+                    <li class="tl_check">Bantuan instalasi</li>
+                    <li class="tl_check">Pembaruan versi</li>
+                  </ul>
                 </div>
-                <ul class="tl_checks">
-                  <li class="tl_check tl_check_strong">Maks. 3 tim</li>
-                  <li class="tl_check tl_check_strong">Maks. 10 pengguna</li>
-                  <li class="tl_check">Chat tim</li>
-                  <li class="tl_check">DMs</li>
-                  <li class="tl_check">Polling</li>
-                  <li class="tl_check">Kotak masuk omnichannel</li>
-                  <li class="tl_check">Penyimpanan file</li>
-                </ul>
-              </div>
-
-              <div class="tl_plan">
-                <h3 class="tl_plan_name">Business+</h3>
-                <p class="tl_plan_price"><span class="tl_plan_currency">Rp</span><span data-yearly="100.000" data-monthly="120.000">100.000</span></p>
-                <p class="tl_plan_unit">per pengguna dan bulan</p>
-                <p class="tl_plan_unit" data-yearly="(pembayaran tahunan)" data-monthly="(pembayaran bulanan)">(pembayaran tahunan)</p>
-                <div class="tl_plan_cta">
-                  <a href="https://web.telegraf.chat" class="tl_btn tl_btn_dark tl_btn_block">Coba gratis 14 hari</a>
-                </div>
-                <ul class="tl_checks">
-                  <li class="tl_check tl_check_strong">Tim tanpa batas</li>
-                  <li class="tl_check tl_check_strong">Pengguna tanpa batas</li>
-                  <li class="tl_check">Chat tim</li>
-                  <li class="tl_check">DMs</li>
-                  <li class="tl_check">Polling</li>
-                  <li class="tl_check">Kotak masuk omnichannel</li>
-                  <li class="tl_check">Penyimpanan file</li>
-                </ul>
-              </div>
-            </div>
-            <div class="tl_large" id="tl_large" hidden>
-              <h3 class="tl_large_title">Tentu saja, paket untuk jumlah pengguna yang lebih besar juga tersedia</h3>
-              <div class="tl_large_box">
-                <p class="tl_large_head">Hubungi kami</p>
-                <p><a href="https://wa.me/6281298219323?text=Halo%2C%20saya%20tertarik%20dengan%20Telegraf%20untuk%20lebih%20dari%20100%20pengguna."
-                  target="_blank" rel="noopener" class="tl_large_link">WhatsApp: +62 812 9821 9323</a></p>
-                <p><a href="mailto:support@telegraf.chat" class="tl_large_link">support@telegraf.chat</a></p>
               </div>
             </div>
           </div>
-
-          <div role="tabpanel" id="plan-onprem" aria-labelledby="tab-onprem" hidden>
-            <div class="tl_plans tl_plans_single">
-              <div class="tl_plan">
-                <h3 class="tl_plan_name">On-premise</h3>
-                <p class="tl_plan_price"><span class="tl_plan_currency">Rp</span>200.000</p>
-                <p class="tl_plan_unit">per pengguna dan bulan</p>
-                <p class="tl_plan_unit">(pembayaran tahunan)</p>
-                <div class="tl_plan_cta">
-                  <a href="https://wa.me/6281298219323?text=Halo%2C%20saya%20tertarik%20dengan%20Telegraf%20On-premise."
-                    target="_blank" rel="noopener" class="tl_btn tl_btn_dark tl_btn_block">Hubungi kami</a>
-                </div>
-                <ul class="tl_checks">
-                  <li class="tl_check tl_check_strong">Minimum 100 pengguna</li>
-                  <li class="tl_check tl_check_strong">Semua fitur Business+</li>
-                  <li class="tl_check">Dipasang di server Anda</li>
-                  <li class="tl_check">Data tidak keluar dari jaringan Anda</li>
-                  <li class="tl_check">Bantuan instalasi</li>
-                  <li class="tl_check">Pembaruan versi</li>
-                </ul>
-              </div>
+          <div class="tl_grid tl_band_cards">
+            <div class="tl_band_card">
+              <h3 class="tl_ac_label">Sudah termasuk PPN</h3>
+              <p class="tl_ac_body">Semua harga sudah termasuk PPN. Tidak ada biaya tambahan.</p>
+            </div>
+            <div class="tl_band_card">
+              <h3 class="tl_ac_label">Harga sederhana</h3>
+              <p class="tl_ac_body">Percakapan tanpa batas, seperti paket internet tanpa batas. Tidak ada kejutan di akhir bulan.</p>
+            </div>
+            <div class="tl_band_card">
+              <h3 class="tl_ac_label">Berhenti kapan saja</h3>
+              <p class="tl_ac_body">Penghentian di tengah periode dapat disertai pengembalian dana.</p>
             </div>
           </div>
-
-          <p class="tl_pricing_note">Semua harga sudah termasuk PPN. Tidak ada biaya tambahan.</p>
-
+          <p class="tl_band_more"><a href="/pricing/" class="tl_band_link">Bandingkan semua fitur <svg class="tl_btn_arrow_icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></p>
         </div>
       </section>
 
-      <section class="tl_section tl_section_soft tl_section_fade_out">
-        <div class="tl_wrap">
-          <div class="tl_section_head">
-            <h2 class="tl_section_title">Pertanyaan yang sering diajukan</h2>
+      <div class="tl_wrap"><hr class="tl_rule"></div>
+      <section class="tl_ac_section tl_ac_section_last" id="sertifikasi">
+        <div class="tl_wrap tl_grid">
+          <div class="tl_ac_split_head">
+            <h2 class="tl_ac_h2">Yang sudah dan belum kami miliki</h2>
+            <p class="tl_ac_split_lead">Kami ingin terbuka tentang pendaftaran dan sertifikasi Telegraf.</p>
           </div>
-          <div class="tl_faq">
-            <details class="tl_faq_item">
-              <summary class="tl_faq_q">Kenapa Telegraf lebih hemat?</summary>
-              <p class="tl_faq_a">Biasanya chat tim dan CRM dibeli terpisah, masing-masing dengan harga per orang.
-                Di Telegraf keduanya ada dalam satu langganan.</p>
-            </details>
-            <details class="tl_faq_item">
-              <summary class="tl_faq_q">Apakah harga sudah termasuk pajak?</summary>
-              <p class="tl_faq_a">Sudah. Semua harga yang tercantum sudah termasuk PPN, jadi yang Anda bayar
-                sama dengan harga yang tertera, tanpa biaya tambahan.</p>
-            </details>
-            <details class="tl_faq_item">
-              <summary class="tl_faq_q">Bisakah saya berhenti berlangganan kapan saja?</summary>
-              <p class="tl_faq_a">Bisa. Penghentian di tengah periode dapat disertai pengembalian dana. Lihat
-                perhitungannya pada <a href="/terms#langganan">Ketentuan Penggunaan</a>.</p>
-            </details>
+          <div class="tl_ac_split_body">
+            <ul class="tl_status">
+              <li class="tl_status_row">
+                <div>
+                  <p class="tl_status_name">PSE</p>
+                  <p class="tl_status_desc">Penyelenggara Sistem Elektronik, terdaftar di Komdigi</p>
+                </div>
+                <span class="tl_badge tl_badge_ok">Terdaftar</span>
+              </li>
+              <li class="tl_status_row">
+                <div>
+                  <p class="tl_status_name">ISO/IEC 27001</p>
+                  <p class="tl_status_desc">Sistem manajemen keamanan informasi</p>
+                </div>
+                <span class="tl_badge">Belum tersertifikasi</span>
+              </li>
+              <li class="tl_status_row">
+                <div>
+                  <p class="tl_status_name">ISO/IEC 27017</p>
+                  <p class="tl_status_desc">Kontrol keamanan informasi untuk layanan cloud</p>
+                </div>
+                <span class="tl_badge">Belum tersertifikasi</span>
+              </li>
+              <li class="tl_status_row">
+                <div>
+                  <p class="tl_status_name">ISO/IEC 27018</p>
+                  <p class="tl_status_desc">Pelindungan data pribadi di cloud</p>
+                </div>
+                <span class="tl_badge">Belum tersertifikasi</span>
+              </li>
+            </ul>
+            <p class="tl_ac_note">Jika organisasi Anda mensyaratkan sertifikasi tertentu, <a href="https://wa.me/6281298219323" target="_blank" rel="noopener">hubungi kami</a> untuk membicarakan kebutuhannya, termasuk pilihan on-premise.</p>
           </div>
         </div>
       </section>
 
-      <section class="tl_section">
-        <div class="tl_wrap">
-          <div class="tl_cta">
-            <h2 class="tl_cta_title">Masih ada pertanyaan lain?</h2>
-            <p class="tl_cta_lead">Coba gratis, atau bicarakan kebutuhan organisasi Anda dengan kami.</p>
-            <div class="tl_cta_actions">
-              <a href="https://web.telegraf.chat" class="tl_btn tl_btn_inverse">Coba gratis 14 hari</a>
-              <a href="https://wa.me/6281298219323" target="_blank" rel="noopener" class="tl_btn tl_btn_outline">Hubungi kami</a>
+      <section class="tl_ac_cta">
+        <div class="tl_wrap tl_grid">
+          <div class="tl_ac_cta_body">
+            <h2 class="tl_ac_h2">Masih ada pertanyaan lain?</h2>
+            <p class="tl_ac_cta_lead">Coba gratis, atau bicarakan kebutuhan organisasi Anda dengan kami.</p>
+            <div class="tl_ac_actions">
+              <a href="https://app.telegraf.chat" class="tl_btn tl_btn_primary">Coba gratis 14 hari</a>
+              <a href="https://wa.me/6281298219323" target="_blank" rel="noopener" class="tl_btn tl_btn_arrow">Hubungi kami <svg class="tl_btn_arrow_icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
             </div>
           </div>
         </div>
@@ -257,13 +265,13 @@
 
     <footer class="tl_footer">
       <div class="tl_wrap">
-        <p class="tl_footer_help">Kami siap membantu! <a href="mailto:support@telegraf.chat" class="tl_footer_help_link">support@telegraf.chat</a></p>
+        <p class="tl_footer_help tl_avail"><span class="tl_avail_label">Tersedia di:</span><a href="https://app.telegraf.chat" class="tl_avail_item"><svg class="tl_avail_icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V88H40V56Z"/></svg>Browser</a><span class="tl_avail_item tl_avail_soon"><svg class="tl_avail_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></svg>Android<span class="tl_soon">Segera</span></span><span class="tl_avail_item tl_avail_soon"><svg class="tl_avail_icon tl_avail_icon_apple" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>iOS<span class="tl_soon">Segera</span></span><span class="tl_avail_item tl_avail_soon"><svg class="tl_avail_icon tl_avail_icon_windows" viewBox="0 0 256 256" aria-hidden="true"><path d="M0,2.84217094e-14 L121.32899,2.84217094e-14 L121.32899,121.32899 L0,121.32899 L0,2.84217094e-14 Z M134.67101,2.84217094e-14 L256,2.84217094e-14 L256,121.32899 L134.67101,121.32899 L134.67101,2.84217094e-14 Z M0,134.67101 L121.32899,134.67101 L121.32899,256 L0,256 L0,134.67101 Z M134.67101,134.67101 L256,134.67101 L256,256 L134.67101,256 L134.67101,134.67101 Z"/></svg>Windows<span class="tl_soon">Segera</span></span><span class="tl_avail_item tl_avail_soon"><svg class="tl_avail_icon tl_avail_icon_apple" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Mac<span class="tl_soon">Segera</span></span></p>
         <div class="tl_footer_grid">
           <div>
             <p class="tl_footer_title">Telegraf</p>
             <ul class="tl_footer_links">
-              <li><a href="/security/" class="tl_footer_link">Keamanan</a></li>
-              <li><a href="#harga" class="tl_footer_link">Harga</a></li>
+              <li><a href="#keamanan" class="tl_footer_link">Keamanan</a></li>
+              <li><a href="/pricing/" class="tl_footer_link">Harga</a></li>
             </ul>
           </div>
           <div>
@@ -283,6 +291,7 @@
         </div>
         <div class="tl_footer_bottom">
           <span>PT. Chat Platform Indonesia &copy; 2017&ndash;<span id="tl_footer_year">2026</span></span>
+          <button id="theme-toggle" class="tl_theme_switch" role="switch" aria-checked="false" aria-label="Mode gelap"><span class="tl_theme_knob"></span><svg class="tl_theme_icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.8"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M3.4 12.6l.9-.9M11.7 4.3l.9-.9"/></svg><svg class="tl_theme_icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 1 1 6.4 2.5a4.4 4.4 0 0 0 7.1 7.1z"/></svg></button>
         </div>
       </div>
     </footer>

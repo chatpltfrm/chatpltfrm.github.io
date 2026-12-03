@@ -16,7 +16,8 @@
         return { i: i, r: (y - list[i].offsetTop) / list[i].offsetHeight };
       }
     }
-    return { i: 0, r: 0 };
+    // Above the first section, i.e. still on the header: stay at the very top
+    return { i: -1, r: 0 };
   }
 
   function restorePosition() {
@@ -25,7 +26,7 @@
       saved = JSON.parse(sessionStorage.getItem(KEY));
       sessionStorage.removeItem(KEY);
     } catch (e) {}
-    if (!saved || saved.path !== location.pathname) return;
+    if (!saved || saved.path !== location.pathname || saved.i < 0) return;
     var section = sections()[saved.i];
     if (!section) return;
     window.scrollTo({ top: section.offsetTop + saved.r * section.offsetHeight, behavior: 'instant' });

@@ -43,9 +43,26 @@
     billing.style.visibility = isLarge ? 'hidden' : '';
   }
 
-  // Browsers may restore the previous choice on reload
-  usersSelect.addEventListener('change', updateEssentialPlan);
-  updateEssentialPlan();
+  // Browsers may restore the previous choice on reload. The pricing page has
+  // no user picker, only the billing switch.
+  if (usersSelect) {
+    usersSelect.addEventListener('change', updateEssentialPlan);
+    updateEssentialPlan();
+  }
+
+  // Comparison groups fold open and shut. Without script every group stays
+  // open; with it, each table starts with only its first group open.
+  Array.prototype.slice.call(document.querySelectorAll('.tl_compare_toggle')).forEach(function (toggle) {
+    var group = toggle.closest('tbody');
+    function setOpen(isOpen) {
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      group.classList.toggle('tl_compare_closed', !isOpen);
+    }
+    setOpen(toggle.closest('table').querySelector('.tl_compare_toggle') === toggle);
+    toggle.addEventListener('click', function () {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+  });
 
   // Yearly / monthly billing switch: on means monthly
   var billingSwitch = document.getElementById('tl_billing');

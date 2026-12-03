@@ -4,9 +4,16 @@
   var mq = window.matchMedia && matchMedia('(prefers-color-scheme: dark)');
   var animating = false;
 
+  // The footer switch reports its state; the older round button has none
+  function syncSwitch() {
+    if (btn && btn.getAttribute('role') === 'switch')
+      btn.setAttribute('aria-checked', root.classList.contains('tl-dark') ? 'true' : 'false');
+  }
+
   function onSystemChange(e) {
     try { localStorage.removeItem('tl-theme'); } catch (err) {}
     if (!animating) root.classList.toggle('tl-dark', e.matches);
+    syncSwitch();
   }
   if (mq) {
     if (mq.addEventListener) mq.addEventListener('change', onSystemChange);
@@ -14,12 +21,21 @@
   }
 
   if (!btn) return;
+  syncSwitch();
 
   function save(dark) {
     try {
       if (mq && dark === mq.matches) localStorage.removeItem('tl-theme');
       else localStorage.setItem('tl-theme', dark ? 'dark' : 'light');
     } catch (e) {}
+  }
+  // Flip the theme with transitions off, so buttons and the switch land on
+  // their new look at once instead of animating in after the reveal
+  function setDark(dark) {
+    root.classList.add('tl-no-transition');
+    root.classList.toggle('tl-dark', dark);
+    void root.offsetWidth;
+    root.classList.remove('tl-no-transition');
   }
   function clip(el, value) {
     el.style.clipPath = value;
@@ -64,7 +80,7 @@
     clip(ov, nextDark ? cFull : cZero);
     document.body.appendChild(ov);
     if (tocClone) tocClone.scrollTop = toc.scrollTop;
-    if (nextDark) { root.classList.add('tl-dark'); save(true); }
+    if (nextDark) { setDark(true); save(true); }
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
         ov.style.transition = 'clip-path .5s cubic-bezier(.2,.7,.2,1)';
@@ -76,8 +92,9 @@
     function done() {
       if (finished) return;
       finished = true;
-      root.classList.toggle('tl-dark', nextDark);
+      setDark(nextDark);
       save(nextDark);
+      syncSwitch();
       ov.remove();
       animating = false;
     }

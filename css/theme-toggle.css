@@ -54,3 +54,7 @@ html.tl-dark .tl-ic-moon { opacity: 0; transform: translate(-50%,-50%) rotate(-9
   overflow: hidden;
   will-change: clip-path;
 }
+
+/* Set for the instant the theme flips, see setDark() in theme-toggle.js */
+.tl-no-transition,
+.tl-no-transition * { transition: none !important; }
