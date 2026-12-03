@@ -656,64 +656,6 @@ html.tl-dark .tl_theme_icon:last-of-type { stroke: var(--tl-on-accent); }
 html .tl-skin-light .tl_theme_icon:first-of-type { stroke: var(--tl-on-accent); }
 html .tl-skin-light .tl_theme_icon:last-of-type { stroke: var(--tl-muted); }
 
-/* Where Telegraf runs, under the plans: the label, then one equal slot per
-   platform. Platforms still on the way are dimmed and tagged. */
-.tl_avail {
-  margin-top: 32px;
-  padding: 20px 0;
-  border-top: 1px solid var(--tl-line);
-  border-bottom: 1px solid var(--tl-line);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 32px;
-  font-size: 15px;
-  text-align: left;
-}
-@media (min-width: 768px) {
-  .tl_avail {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 16px;
-  }
-}
-.tl_avail_label { color: var(--tl-muted); }
-.tl_avail_item,
-.tl_avail_item:hover {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--tl-fg);
-  font-weight: 500;
-}
-a.tl_avail_item:hover { color: var(--tl-accent); }
-.tl_avail_soon,
-.tl_avail_soon:hover { color: var(--tl-muted); }
-.tl_soon {
-  padding: 2px 6px;
-  border: 1px solid var(--tl-line);
-  border-radius: 4px;
-  font-family: var(--tl-mono);
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 14px;
-}
-/* Platform icons: Android and Apple are the brand marks from Simple Icons
-   (CC0, simpleicons.org), Windows is from SVG Logos (CC0,
-   github.com/gilbarbara/logos), Browser is Phosphor Icons (MIT,
-   phosphoricons.com), fill weight */
-.tl_avail_icon {
-  flex: none;
-  width: 17px;
-  height: 17px;
-  fill: currentColor;
-}
-/* Each mark fills a different share of its box (Browser 81% x 69%, Android
-   100% x 58%, Apple 82% x 100%, Windows the whole square), so the tall and
-   square ones get smaller boxes to read the same size as the rest */
-.tl_avail_icon_apple { width: 14px; height: 14px; }
-.tl_avail_icon_windows { width: 13px; height: 13px; }
-
 /* Display headings trim the line box to cap height and baseline, so their
    edges are the letters themselves: spacing measures from the type, and
    labels center on their icons by cap height rather than by font metrics. */
@@ -789,9 +731,78 @@ html.tl-dark {
   transition: color .3s ease;
 }
 .tl_home .tl_nav_link:hover { color: var(--tl-accent-hover); }
+
+/* Phone menu: below 600px the links and language menu fold into a two-bar
+   button that opens a full-screen panel under the header */
+.tl_home .tl_nav { position: relative; z-index: 30; }
+.tl_home .tl_nav_inner { position: relative; z-index: 1; }
+.tl_menu_btn {
+  display: none;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 32px;
+  height: 32px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--tl-fg) 6%, var(--tl-bg));
+  cursor: pointer;
+}
+.tl_menu_bar {
+  width: 18px;
+  height: 2px;
+  background: var(--tl-fg);
+  transition: transform .2s ease;
+}
+.tl_menu_btn[aria-expanded="true"] .tl_menu_bar:first-child { transform: translateY(2.5px) rotate(45deg); }
+.tl_menu_btn[aria-expanded="true"] .tl_menu_bar:last-child { transform: translateY(-2.5px) rotate(-45deg); }
+.tl_menu {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  padding: 112px 0 40px;
+  background: var(--tl-bg);
+}
+.tl_menu[hidden] { display: none; }
+.tl_menu_links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.tl_menu_link,
+.tl_menu_link:hover {
+  border-bottom: 2px solid currentColor;
+  color: var(--tl-accent);
+  font-family: var(--tl-mono);
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1;
+  padding-bottom: 4px;
+}
+.tl_menu_lang {
+  display: flex;
+  gap: 24px;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--tl-line);
+  font-size: 15px;
+}
+.tl_menu_lang_option,
+.tl_menu_lang_option:hover { color: var(--tl-muted); }
+.tl_menu_lang_option[aria-current] { color: var(--tl-fg); font-weight: 600; }
+.tl-menu-open { overflow: hidden; }
 @media (max-width: 599px) {
-  .tl_home .tl_nav_link,
-  .tl_home .tl_nav_link:hover { font-size: 14px; }
+  .tl_home .tl_nav_links,
+  .tl_home .tl_lang { display: none; }
+  .tl_menu_btn { display: flex; }
+}
+@media (min-width: 600px) {
+  .tl_menu { display: none; }
 }
 
 /* Buttons: square-ish, mono label */
@@ -1020,10 +1031,12 @@ html.tl-dark {
 /* Feature comparison: plan heads stay pinned while the rows scroll past.
    Groups sit under shaded bars that fold open and shut; a rule divides the
    feature names from the plan values. */
+/* On phones the scroll box runs edge to edge with no padding of its own:
+   a pinned column sticks to the box edge, so any padding would leave a strip
+   where scrolled cells show through. The gutter lives in the cells instead. */
 .tl_compare_scroll {
   overflow-x: auto;
   margin: 0 -16px;
-  padding: 0 16px;
 }
 /* Wide screens have room for every column, so the page itself scrolls and
    the heads can pin to the top of the window */
@@ -1064,9 +1077,11 @@ html.tl-dark {
     position: sticky;
     left: 0;
     z-index: 2;
-    padding-left: 12px;
+    padding-left: 16px;
     background: var(--tl-bg);
   }
+  .tl_compare th:last-child,
+  .tl_compare td:last-child { padding-right: 16px; }
 }
 .tl_compare thead th {
   position: sticky;
@@ -1142,7 +1157,7 @@ html.tl-dark {
 .tl_compare_toggle[aria-expanded="false"] .tl_compare_chevron { transform: rotate(-90deg); }
 .tl_compare_closed tr:not(.tl_compare_group) { display: none; }
 @media (max-width: 767px) {
-  .tl_compare_toggle { padding: 14px 12px; }
+  .tl_compare_toggle { padding: 14px 16px; }
 }
 
 .tl_mark {
