@@ -25,7 +25,7 @@
     })();
   </script>
 
-  <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link href="/css/subpage.css" rel="stylesheet" media="screen">
   <link href="/css/theme-toggle.css" rel="stylesheet" media="screen">
   <link href="/css/home.css" rel="stylesheet" media="screen">
@@ -36,7 +36,7 @@
   <div class="tl_page_wrap">
     <header class="tl_nav">
       <div class="tl_wrap tl_nav_inner">
-        <a href="/en/" class="tl_brand"><img class="tl_brand_logo" src="/img/t_logo.png" alt="" width="32" height="32">Telegraf</a>
+        <a href="/en/" class="tl_brand">Telegraf</a>
         <nav class="tl_nav_links" aria-label="Main">
           <a href="#security" class="tl_nav_link">Security</a>
           <a href="#pricing" class="tl_nav_link">Pricing</a>
@@ -48,6 +48,10 @@
             <a href="/en/" hreflang="en" lang="en" class="tl_lang_option" aria-current="true">English</a>
           </div>
         </details>
+        <div class="tl_nav_ctas">
+          <a href="https://app.telegraf.chat" class="tl_nav_cta">Sign in</a>
+          <a href="https://app.telegraf.chat" class="tl_nav_cta tl_nav_cta_primary">Get started</a>
+        </div>
         <button type="button" class="tl_menu_btn" aria-expanded="false" aria-controls="tl_menu" aria-label="Menu"><span class="tl_menu_bar"></span><span class="tl_menu_bar"></span></button>
       </div>
       <div class="tl_menu" id="tl_menu" hidden>
@@ -56,6 +60,10 @@
             <a href="#security" class="tl_menu_link">Security</a>
             <a href="#pricing" class="tl_menu_link">Pricing</a>
           </nav>
+          <div class="tl_menu_ctas">
+            <a href="https://app.telegraf.chat" class="tl_nav_cta">Sign in</a>
+            <a href="https://app.telegraf.chat" class="tl_nav_cta tl_nav_cta_primary">Get started</a>
+          </div>
           <div class="tl_menu_lang">
             <a href="/" hreflang="id" lang="id" class="tl_menu_lang_option">Bahasa Indonesia</a>
             <a href="/en/" hreflang="en" lang="en" class="tl_menu_lang_option" aria-current="true">English</a>
@@ -65,10 +73,17 @@
     </header>
 
     <main>
-      <section class="tl_ac_hero">
-        <div class="tl_wrap tl_grid">
-          <h1 class="tl_ac_title">Digital Messaging HQ <span class="tl_ac_title_muted">The secure communication platform for your team and customers.</span></h1>
-          <div class="tl_ac_actions">
+      <section class="tl_flow" aria-labelledby="tl_flow_title">
+        <div class="tl_wrap tl_flow_grid">
+          <h1 class="tl_flow_title" id="tl_flow_title">Our messaging platform helps teams turn this&hellip;</h1>
+          <div class="tl_flow_art tl_flow_art_before" role="img" aria-label="Tangled lines running between sales, operations, WhatsApp, email and AI tools." style="--tl-art: url(/img/hero/before-en.svg); --tl-art-dark: url(/img/hero/before-en-dark.svg)"></div>
+          <div class="tl_flow_join" aria-hidden="true"></div>
+          <div class="tl_flow_after">
+            <p class="tl_flow_title">&hellip;into this.</p>
+            <p class="tl_flow_lead">Customers are backed by teams, and teams are backed by Telegraf.</p>
+          </div>
+          <div class="tl_flow_art tl_flow_art_after" role="img" aria-label="One clear flow: new integrations added, an AI agent auto-replying to customer chats, customer journey automations running, and 41 conversations resolved this week." style="--tl-art: url(/img/hero/after-en.svg); --tl-art-dark: url(/img/hero/after-en-dark.svg)"></div>
+          <div class="tl_ac_actions tl_flow_actions">
             <a href="https://app.telegraf.chat" class="tl_btn tl_btn_primary">Try free for 14 days</a>
             <a href="#pricing" class="tl_btn">See pricing</a>
           </div>

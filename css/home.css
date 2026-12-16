@@ -1,27 +1,36 @@
-/* Manrope by Mikhail Sharanda, SIL Open Font License 1.1 (fonts/OFL-Manrope.txt) */
+/* Google Sans, SIL Open Font License 1.1 (fonts/OFL-GoogleSans.txt) */
 @font-face {
-  font-family: "Manrope";
+  font-family: "Google Sans";
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 400 700;
   font-display: swap;
-  src: url(/fonts/manrope-latin-ext.woff2) format("woff2");
-  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+  src: url(/fonts/google-sans-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
 }
 @font-face {
-  font-family: "Manrope";
+  font-family: "Google Sans";
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 400 700;
   font-display: swap;
-  src: url(/fonts/manrope-latin.woff2) format("woff2");
+  src: url(/fonts/google-sans-latin.woff2) format("woff2");
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
-/* Geist Mono by Vercel, SIL Open Font License 1.1 (fonts/OFL-Geist.txt) */
+/* Google Sans Code, SIL Open Font License 1.1 (fonts/OFL-GoogleSansCode.txt) */
 @font-face {
-  font-family: "Geist Mono";
+  font-family: "Google Sans Code";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 300 800;
   font-display: swap;
-  src: url(/fonts/geist-mono-variable.woff2) format("woff2");
+  src: url(/fonts/google-sans-code-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Google Sans Code";
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url(/fonts/google-sans-code-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
 :root,
@@ -72,7 +81,7 @@ body {
   margin: 0;
   background: var(--tl-bg);
   color: var(--tl-text);
-  font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-family: "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   font-size: 16px;
   line-height: 24px;
 }
@@ -114,7 +123,8 @@ p { margin: 0; }
   .tl_wrap { padding: 0 48px; }
 }
 
-/* Navigation: no bar, just the page; links in mono with an underline */
+/* Navigation, after Switchboard: no bar and no mark, just a large wordmark
+   with plain links beside it, and the two calls to action on the right */
 
 .tl_nav {
   position: relative;
@@ -126,55 +136,77 @@ p { margin: 0; }
   display: flex;
   align-items: center;
   gap: 16px;
-  height: 80px;
+  height: 88px;
 }
 .tl_brand,
 .tl_brand:hover {
-  display: inline-flex;
   flex: none;
-  align-items: center;
-  gap: 10px;
-  color: var(--tl-wordmark);
+  color: var(--tl-fg);
   font-family: 'Telegraf Wordmark', Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 22px;
+  font-size: 28px;
   font-weight: 500;
   letter-spacing: -0.5px;
   line-height: 1;
 }
-/* The mark sits inside generous padding in the PNG, so it runs larger than
-   the wordmark's cap height to look the same weight */
-.tl_brand_logo {
-  flex: none;
-  width: 32px;
-  height: 32px;
-  margin-right: -2px;
-}
 .tl_nav_links {
   display: flex;
-  gap: 16px;
-  margin-left: auto;
+  gap: 24px;
+  margin-left: 24px;
 }
-@media (min-width: 600px) {
-  .tl_nav_inner,
-  .tl_nav_links { gap: 24px; }
+@media (min-width: 768px) {
+  .tl_brand, .tl_brand:hover { font-size: 32px; }
+  .tl_nav_links { gap: 32px; margin-left: 48px; }
 }
 .tl_nav_link,
 .tl_nav_link:hover {
-  padding-bottom: 3px;
-  border-bottom: 1px solid currentColor;
-  color: var(--tl-accent);
-  font-family: var(--tl-mono);
+  color: var(--tl-fg);
   font-size: 15px;
   font-weight: 500;
   line-height: 1;
   transition: color .3s ease;
 }
-.tl_nav_link:hover { color: var(--tl-accent-hover); }
+.tl_nav_link:hover { color: var(--tl-accent); }
+.tl_nav_ctas {
+  display: flex;
+  gap: 12px;
+}
+.tl_nav_cta,
+.tl_nav_cta:hover {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 20px;
+  border: 1.5px solid var(--tl-fg);
+  border-radius: 6px;
+  color: var(--tl-fg);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color .3s ease, border-color .3s ease, color .3s ease;
+}
+.tl_nav_cta:hover { background: var(--tl-fg); color: var(--tl-bg); }
+.tl_nav_cta_primary,
+.tl_nav_cta_primary:hover {
+  border-color: var(--tl-accent);
+  background: var(--tl-accent);
+  color: var(--tl-on-accent);
+}
+.tl_nav_cta_primary:hover {
+  border-color: var(--tl-accent-hover);
+  background: var(--tl-accent-hover);
+  color: var(--tl-on-accent);
+}
+/* The buttons need room; until there is, the hero's own buttons cover them */
+@media (max-width: 879px) {
+  .tl_nav_ctas { display: none; }
+}
 
 /* Language menu: current language, globe and chevron, as on Stackfield */
 .tl_lang {
   position: relative;
-  margin-right: -8px;
+  margin-left: auto;
 }
 .tl_lang_btn {
   display: flex;
@@ -693,7 +725,7 @@ html .tl-skin-light .tl_theme_icon:last-of-type { stroke: var(--tl-muted); }
 
 :root,
 .tl-skin-light {
-  --tl-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --tl-mono: "Google Sans Code", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --tl-rule: #14202b;
   --tl-glow: #deedfa;
 }
@@ -771,6 +803,12 @@ html.tl-dark {
   line-height: 1;
   padding-bottom: 4px;
 }
+.tl_menu_ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 40px;
+}
 .tl_menu_lang {
   display: flex;
   gap: 24px;
@@ -842,6 +880,151 @@ html.tl-dark {
   grid-column: 1 / -1;
   gap: 12px;
   margin-top: 32px;
+}
+
+/* Hero, before/after: a tangle on top, one clean flow below, joined by a
+   single line. The flow is drawn with thinner lines (4.65 vs 7.2 units), so
+   it is shown 7.2/4.65 times larger; every size and offset below is a
+   multiple of --tl-flow-art, the width of the tangle, so the two lines meet
+   at any width (constants come from the SVG generator). Each drawing has a
+   light and a dark file, set per page on the element, and the theme picks
+   one; only that one is downloaded. */
+.tl_flow {
+  /* the flow spans 1.3611 art widths, so it sets the cap on narrow screens */
+  --tl-flow-art: min(calc((100vw - 32px) / 1.3611), 400px);
+  overflow-x: clip;
+  padding: 24px 0 88px;
+}
+.tl_flow_grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.tl_flow_title {
+  color: var(--tl-fg);
+  font-size: 40px;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 44px;
+}
+.tl_flow_lead {
+  max-width: 30em;
+  margin-top: 24px;
+  color: var(--tl-text);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+.tl_flow_art {
+  justify-self: start;
+  background: var(--tl-art) center / 100% 100% no-repeat;
+}
+html.tl-dark .tl_flow_art { background-image: var(--tl-art-dark); }
+html .tl-skin-light .tl_flow_art { background-image: var(--tl-art); }
+/* The stretch of line that joins the drawings is drawn the same way they
+   are: a 20-unit-wide strip holding a 7.2-unit line, stretched to size, so
+   its width is fractional and anti-aliased like theirs instead of being
+   snapped to whole pixels */
+.tl_flow_join {
+  display: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 1' preserveAspectRatio='none'%3E%3Crect x='6.4' width='7.2' height='1'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
+html.tl-dark .tl_flow_join {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 1' preserveAspectRatio='none'%3E%3Crect x='6.4' width='7.2' height='1' fill='%23eef2f6'/%3E%3C/svg%3E");
+}
+html .tl-skin-light .tl_flow_join {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 1' preserveAspectRatio='none'%3E%3Crect x='6.4' width='7.2' height='1'/%3E%3C/svg%3E");
+}
+/* Narrow: centre the flow, and hang the tangle so its line sits on the
+   flow's line. */
+/* With the copy between the drawings the joining line has nothing to join,
+   so the tangle is cut below its last circle and the flow starts at its
+   first card (0.854 and 1.025 art widths tall) */
+.tl_flow_art_before {
+  width: var(--tl-flow-art);
+  height: calc(var(--tl-flow-art) * 0.854);
+  margin: 32px 0 0 calc((100% - var(--tl-flow-art) * 1.3611) / 2 + var(--tl-flow-art) * 0.1638);
+  background-size: 100% auto;
+  background-position: top;
+}
+.tl_flow_art_after {
+  width: calc(var(--tl-flow-art) * 1.3611);
+  height: calc(var(--tl-flow-art) * 1.025);
+  margin-left: calc((100% - var(--tl-flow-art) * 1.3611) / 2);
+  background-size: 100% auto;
+  background-position: bottom;
+}
+.tl_flow_after { margin: 40px 0; }
+@media (min-width: 640px) {
+  .tl_flow_title { font-size: 56px; line-height: 60px; }
+  .tl_flow_lead { font-size: 18px; line-height: 28px; }
+}
+@media (min-width: 768px) {
+  .tl_flow { --tl-flow-art: min(calc((100vw - 64px) / 1.3611), 400px); }
+}
+/* Wide: copy on the left, art on the right. The heading is centred on the
+   tangle and "…into this." lines up with the first card of the flow (0.578
+   art widths into it), the buttons under it. The flow overhangs both sides
+   of its column. */
+@media (min-width: 1024px) {
+  /* the tangle (0.992 art widths tall) and the heading centred on it sit in
+     the middle of the first screen (88px is the nav), up to a 320px drop on
+     very tall windows */
+  .tl_flow {
+    --tl-flow-art: min(34vw, 440px);
+    /* Both drawings shift right so the tangle's right edge (its Operations
+       bubble, 0.0609 art widths in from the column edge) lines up with the
+       nav's last button. The flow already overhangs the column by 0.1973
+       art widths, so the shift gives way when it would push the flow (its
+       outermost card shadow) past the window edge. */
+    --tl-flow-shift: clamp(0px,
+      max(48px, (100vw - 1312px) / 2 + 48px) - var(--tl-flow-art) * 0.1973,
+      var(--tl-flow-art) * 0.0609);
+    padding: clamp(56px, calc(50vh - 88px - var(--tl-flow-art) * 0.496), 320px) 0 136px;
+  }
+  .tl_flow_grid {
+    grid-template-columns: minmax(0, 1fr) var(--tl-flow-art);
+    /* the join line is row 2; the flow spans rows 3-4 and its spare height
+       goes to row 4, so the buttons stay right under the copy */
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 96px;
+  }
+  .tl_flow_title { font-size: 64px; line-height: 68px; }
+  .tl_flow_grid > .tl_flow_title { grid-column: 1; grid-row: 1; align-self: center; }
+  .tl_flow_art {
+    position: relative;
+    left: var(--tl-flow-shift);
+    grid-column: 2;
+    height: auto;
+    background-size: 100% 100%;
+  }
+  .tl_flow_art_before { grid-row: 1; margin: 0; aspect-ratio: 1232 / 1221.7; }
+  .tl_flow_art_after {
+    grid-row: 3 / 5;
+    margin-left: calc(var(--tl-flow-art) * -0.1638);
+    aspect-ratio: 1083 / 1260;
+  }
+  .tl_flow_after {
+    grid-column: 1;
+    grid-row: 3;
+    margin: calc(var(--tl-flow-art) * 0.578 - 10px) 0 0;
+  }
+  .tl_flow_actions { grid-column: 1; grid-row: 4; align-self: start; }
+  /* The join is centred on x = 625 of the tangle's 1232 units and sized so
+     the tangle's last circle and the flow's first card are 80% of a screen
+     apart (the drawings already hold 0.716 art widths of that gap): by the
+     time the cards are in view, the tangle has scrolled away. */
+  .tl_flow_join {
+    display: block;
+    position: relative;
+    left: calc(var(--tl-flow-shift) + var(--tl-flow-art) * (625 - 10) / 1232);
+    grid-column: 2;
+    grid-row: 2;
+    width: calc(var(--tl-flow-art) * 20 / 1232);
+    height: max(0px, calc(80vh - var(--tl-flow-art) * 0.716));
+  }
+}
+@media (min-width: 1280px) {
+  .tl_flow_title { font-size: 80px; line-height: 84px; }
 }
 
 /* Section rhythm: rule, 32px, heading; generous space below */

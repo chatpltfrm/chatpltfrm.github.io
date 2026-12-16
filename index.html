@@ -25,7 +25,7 @@
     })();
   </script>
 
-  <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link href="/css/subpage.css" rel="stylesheet" media="screen">
   <link href="/css/theme-toggle.css" rel="stylesheet" media="screen">
   <link href="/css/home.css" rel="stylesheet" media="screen">
@@ -36,7 +36,7 @@
   <div class="tl_page_wrap">
     <header class="tl_nav">
       <div class="tl_wrap tl_nav_inner">
-        <a href="/" class="tl_brand"><img class="tl_brand_logo" src="/img/t_logo.png" alt="" width="32" height="32">Telegraf</a>
+        <a href="/" class="tl_brand">Telegraf</a>
         <nav class="tl_nav_links" aria-label="Utama">
           <a href="#keamanan" class="tl_nav_link">Keamanan</a>
           <a href="#harga" class="tl_nav_link">Harga</a>
@@ -48,6 +48,10 @@
             <a href="/en/" hreflang="en" lang="en" class="tl_lang_option">English</a>
           </div>
         </details>
+        <div class="tl_nav_ctas">
+          <a href="https://app.telegraf.chat" class="tl_nav_cta">Masuk</a>
+          <a href="https://app.telegraf.chat" class="tl_nav_cta tl_nav_cta_primary">Mulai sekarang</a>
+        </div>
         <button type="button" class="tl_menu_btn" aria-expanded="false" aria-controls="tl_menu" aria-label="Menu"><span class="tl_menu_bar"></span><span class="tl_menu_bar"></span></button>
       </div>
       <div class="tl_menu" id="tl_menu" hidden>
@@ -56,6 +60,10 @@
             <a href="#keamanan" class="tl_menu_link">Keamanan</a>
             <a href="#harga" class="tl_menu_link">Harga</a>
           </nav>
+          <div class="tl_menu_ctas">
+            <a href="https://app.telegraf.chat" class="tl_nav_cta">Masuk</a>
+            <a href="https://app.telegraf.chat" class="tl_nav_cta tl_nav_cta_primary">Mulai sekarang</a>
+          </div>
           <div class="tl_menu_lang">
             <a href="/" hreflang="id" lang="id" class="tl_menu_lang_option" aria-current="true">Bahasa Indonesia</a>
             <a href="/en/" hreflang="en" lang="en" class="tl_menu_lang_option">English</a>
@@ -65,10 +73,17 @@
     </header>
 
     <main>
-      <section class="tl_ac_hero">
-        <div class="tl_wrap tl_grid">
-          <h1 class="tl_ac_title">Digital Messaging HQ <span class="tl_ac_title_muted">Platform komunikasi yang aman untuk tim dan pelanggan Anda.</span></h1>
-          <div class="tl_ac_actions">
+      <section class="tl_flow" aria-labelledby="tl_flow_title">
+        <div class="tl_wrap tl_flow_grid">
+          <h1 class="tl_flow_title" id="tl_flow_title">Tim kamu yang tadinya&hellip;</h1>
+          <div class="tl_flow_art tl_flow_art_before" role="img" aria-label="Garis kusut yang menghubungkan penjualan, operasional, WhatsApp, email, dan alat AI." style="--tl-art: url(/img/hero/before-id.svg); --tl-art-dark: url(/img/hero/before-id-dark.svg)"></div>
+          <div class="tl_flow_join" aria-hidden="true"></div>
+          <div class="tl_flow_after">
+            <p class="tl_flow_title">&hellip;jadi</p>
+            <p class="tl_flow_lead">Pelanggan didukung oleh tim, dan tim didukung oleh Telegraf.</p>
+          </div>
+          <div class="tl_flow_art tl_flow_art_after" role="img" aria-label="Satu alur yang rapi: integrasi baru ditambahkan, AI agent membalas chat pelanggan secara otomatis, alur pelanggan otomatis berjalan, dan 41 percakapan selesai minggu ini." style="--tl-art: url(/img/hero/after-id.svg); --tl-art-dark: url(/img/hero/after-id-dark.svg)"></div>
+          <div class="tl_ac_actions tl_flow_actions">
             <a href="https://app.telegraf.chat" class="tl_btn tl_btn_primary">Coba gratis 14 hari</a>
             <a href="#harga" class="tl_btn">Lihat harga</a>
           </div>
