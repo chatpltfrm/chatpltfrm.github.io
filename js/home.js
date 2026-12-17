@@ -1,7 +1,6 @@
 (function () {
   document.getElementById('tl_footer_year').textContent = new Date().getFullYear();
 
-  // Pricing tabs (Cloud / On-premise), keyboard-friendly per the WAI-ARIA tabs pattern
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tl_tab'));
 
   function selectTab(tab) {
@@ -23,7 +22,6 @@
     });
   });
 
-  // Plans with a user cap (Free: 5, Essential: 10) fade out above it, as on Stackfield
   var usersSelect = document.getElementById('tl_users');
   var cappedPlans = Array.prototype.slice.call(document.querySelectorAll('[data-max-users]'));
 
@@ -38,22 +36,17 @@
       plan.querySelector('.tl_plan_limit').hidden = !isInactive;
     });
 
-    // "100+" swaps the plans for a contact box, as on Stackfield
     var isLarge = usersSelect.value === '100+';
     cloudPlans.hidden = isLarge;
     largePlans.hidden = !isLarge;
     billing.style.visibility = isLarge ? 'hidden' : '';
   }
 
-  // Browsers may restore the previous choice on reload. The pricing page has
-  // no user picker, only the billing switch.
   if (usersSelect) {
     usersSelect.addEventListener('change', updatePlans);
     updatePlans();
   }
 
-  // Comparison groups fold open and shut. Without script every group stays
-  // open; with it, each table starts with only its first group open.
   Array.prototype.slice.call(document.querySelectorAll('.tl_compare_toggle')).forEach(function (toggle) {
     var group = toggle.closest('tbody');
     function setOpen(isOpen) {
@@ -66,9 +59,6 @@
     });
   });
 
-  // Billing period: monthly, quarterly, half-yearly or yearly, as a radio
-  // group (arrow keys move the choice). Prices and their billing notes carry
-  // one text per period, so the page's language decides the wording.
   var periods = Array.prototype.slice.call(document.querySelectorAll('.tl_period'));
   var prices = Array.prototype.slice.call(document.querySelectorAll('[data-yearly]'));
 

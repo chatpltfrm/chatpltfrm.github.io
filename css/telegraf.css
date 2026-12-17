@@ -1,13 +1,3 @@
-/*!
- * Bootstrap v3.2.0 (http://getbootstrap.com)
- * Copyright 2011-2014 Twitter, Inc.
- * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
- */
-/*!
- * Generated using the Bootstrap Customizer (http://getbootstrap.com/customize/?id=92d2ac1b31978642b6b6)
- * Config saved to config.json and https://gist.github.com/92d2ac1b31978642b6b6
- */
-/*! normalize.css v3.0.1 | MIT License | git.io/normalize */
 html {
     font-family: sans-serif;
     -ms-text-size-adjust: 100%;
@@ -193,7 +183,6 @@ ul,ol {
 .clearfix:after,.nav:after,.navbar:after {
     clear: both
 }
-
 
 a,
 a:hover {

@@ -4,7 +4,6 @@
   var mq = window.matchMedia && matchMedia('(prefers-color-scheme: dark)');
   var animating = false;
 
-  // The footer switch reports its state; the older round button has none
   function syncSwitch() {
     if (btn && btn.getAttribute('role') === 'switch')
       btn.setAttribute('aria-checked', root.classList.contains('tl-dark') ? 'true' : 'false');
@@ -29,8 +28,6 @@
       else localStorage.setItem('tl-theme', dark ? 'dark' : 'light');
     } catch (e) {}
   }
-  // Flip the theme with transitions off, so buttons and the switch land on
-  // their new look at once instead of animating in after the reveal
   function setDark(dark) {
     root.classList.add('tl-no-transition');
     root.classList.toggle('tl-dark', dark);
@@ -67,8 +64,6 @@
     clone.style.left = -window.pageXOffset + 'px';
     ov.appendChild(clone);
 
-    // The legal pages' table of contents is fixed and lives outside the page
-    // wrapper, so it needs its own light copy or the reveal blanks it out
     var toc = document.querySelector('.tl_toc');
     var tocClone = null;
     if (toc) {

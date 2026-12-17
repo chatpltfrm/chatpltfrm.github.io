@@ -1,7 +1,4 @@
 (function () {
-  // Phone menu: the two-bar button opens a full-screen list of the nav links
-  // and languages; it closes on a link, Escape, or once the screen is wide
-  // enough for the regular nav
   var btn = document.querySelector('.tl_menu_btn');
   if (!btn) return;
   var menu = document.getElementById(btn.getAttribute('aria-controls'));

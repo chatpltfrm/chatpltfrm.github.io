@@ -25,8 +25,6 @@ body {
 .tl_page_footer_org { color: var(--tl-muted); }
 .tl_page_footer_link:hover { color: var(--tl-accent); }
 
-/* Size/line-height pairs are tuned per step, with every line height on the
-   4px baseline unit (see home.css) */
 .tl_legal_wrap {
   max-width: 640px;
   margin: 0 auto;
