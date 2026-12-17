@@ -1,40 +1,28 @@
-/* Google Sans, SIL Open Font License 1.1 (fonts/OFL-GoogleSans.txt) */
+/* Nunito, SIL Open Font License 1.1 (fonts/OFL-Nunito.txt). The
+   one typeface on the site, a free stand-in for Chatwork Sans. */
 @font-face {
-  font-family: "Google Sans";
+  font-family: "Nunito";
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 200 1000;
   font-display: swap;
-  src: url(/fonts/google-sans-latin-ext.woff2) format("woff2");
-  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+  src: url(/fonts/nunito-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
 }
 @font-face {
-  font-family: "Google Sans";
+  font-family: "Nunito";
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 200 1000;
   font-display: swap;
-  src: url(/fonts/google-sans-latin.woff2) format("woff2");
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-/* Google Sans Code, SIL Open Font License 1.1 (fonts/OFL-GoogleSansCode.txt) */
-@font-face {
-  font-family: "Google Sans Code";
-  font-style: normal;
-  font-weight: 300 800;
-  font-display: swap;
-  src: url(/fonts/google-sans-code-latin-ext.woff2) format("woff2");
-  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
-}
-@font-face {
-  font-family: "Google Sans Code";
-  font-style: normal;
-  font-weight: 300 800;
-  font-display: swap;
-  src: url(/fonts/google-sans-code-latin.woff2) format("woff2");
+  src: url(/fonts/nunito-latin.woff2) format("woff2");
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
 :root,
 .tl-skin-light {
+  /* corners follow the cards in the hero's flow drawing: boxes and
+     panels at 16px, controls at 10px */
+  --tl-radius: 16px;
+  --tl-radius-sm: 10px;
   --tl-bg: #ffffff;
   --tl-bg-soft: #f5f8fb;
   --tl-surface: #ffffff;
@@ -81,10 +69,11 @@ body {
   margin: 0;
   background: var(--tl-bg);
   color: var(--tl-text);
-  font-family: "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   font-size: 16px;
   line-height: 24px;
 }
+button, input, select { font-family: inherit; }
 
 /* Type follows the Adaline/Daybreak approach: every step is a hand-tuned
    size/line-height pair rather than a ratio, and every line height is a
@@ -178,7 +167,7 @@ p { margin: 0; }
   height: 44px;
   padding: 0 20px;
   border: 1.5px solid var(--tl-fg);
-  border-radius: 6px;
+  border-radius: var(--tl-radius-sm);
   color: var(--tl-fg);
   font-size: 15px;
   font-weight: 500;
@@ -214,7 +203,7 @@ p { margin: 0; }
   gap: 6px;
   height: 36px;
   padding: 0 8px;
-  border-radius: 8px;
+  border-radius: var(--tl-radius-sm);
   color: var(--tl-text);
   font-size: 14px;
   font-weight: 600;
@@ -255,7 +244,7 @@ p { margin: 0; }
   min-width: 180px;
   padding: 6px;
   border: 1px solid var(--tl-line);
-  border-radius: 10px;
+  border-radius: var(--tl-radius);
   background: var(--tl-surface);
   box-shadow: 0 8px 24px rgba(20, 32, 43, 0.12);
 }
@@ -263,7 +252,7 @@ p { margin: 0; }
 .tl_lang_option:hover {
   display: block;
   padding: 8px 10px;
-  border-radius: 6px;
+  border-radius: calc(var(--tl-radius) - 6px);
   color: var(--tl-text);
   font-size: 14px;
   line-height: 20px;
@@ -284,10 +273,9 @@ p { margin: 0; }
   height: 40px;
   padding: 0 24px;
   border: 1px solid var(--tl-line);
-  border-radius: 4px;
+  border-radius: var(--tl-radius-sm);
   background: var(--tl-surface);
   color: var(--tl-fg);
-  font-family: var(--tl-mono);
   font-size: 14px;
   font-weight: 500;
   line-height: 1;
@@ -332,13 +320,13 @@ p { margin: 0; }
   justify-content: space-between;
   gap: 24px;
   padding: 20px 0;
-  border-top: 0.5px solid var(--tl-rule);
+  border-top: 1px solid var(--tl-line);
 }
 .tl_status_row:first-child { padding-top: 0; border-top: 0; }
 @media (min-width: 1024px) {
   .tl_status_row:first-child { padding-top: 12px; }
 }
-.tl_status_row:last-child { border-bottom: 0.5px solid var(--tl-rule); }
+.tl_status_row:last-child { border-bottom: 1px solid var(--tl-line); }
 .tl_status_name {
   color: var(--tl-fg);
   font-size: 16px;
@@ -354,10 +342,9 @@ p { margin: 0; }
   flex: none;
   padding: 3px 12px;
   border: 1px solid var(--tl-line);
-  border-radius: 4px;
+  border-radius: var(--tl-radius-sm);
   background: var(--tl-surface);
   color: var(--tl-muted);
-  font-family: var(--tl-mono);
   font-size: 12px;
   font-weight: 500;
   line-height: 20px;
@@ -383,7 +370,6 @@ p { margin: 0; }
   border-bottom: 1px solid transparent;
   background: transparent;
   color: var(--tl-muted);
-  font-family: var(--tl-mono);
   font-size: 15px;
   font-weight: 500;
   line-height: 1;
@@ -419,7 +405,7 @@ p { margin: 0; }
   height: 36px;
   padding: 0 30px 0 12px;
   border: 1px solid var(--tl-line);
-  border-radius: 8px;
+  border-radius: var(--tl-radius-sm);
   background: var(--tl-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%236b7885' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 11px center / 10px 7px no-repeat;
   box-shadow: 0 1px 2px rgba(20, 32, 43, 0.06);
   color: var(--tl-fg);
@@ -481,7 +467,7 @@ p { margin: 0; }
   max-width: 760px;
   margin: 0 auto;
   border: 1px solid var(--tl-line);
-  border-radius: 4px;
+  border-radius: var(--tl-radius);
   background: var(--tl-surface);
 }
 @media (min-width: 680px) {
@@ -596,7 +582,7 @@ p { margin: 0; }
   margin: 48px auto 0;
   padding: 24px;
   border: 1px solid var(--tl-line);
-  border-radius: 4px;
+  border-radius: var(--tl-radius);
   background: var(--tl-bg-soft);
   color: var(--tl-text);
   font-size: 15px;
@@ -668,6 +654,7 @@ p { margin: 0; }
 .tl_social_icon_facebook { width: 16px; height: 16px; }
 /* The X mark runs a hair past its own box, so it may draw outside it */
 .tl_social_icon_x { width: 14px; height: 16px; overflow: visible; }
+.tl_social_icon_instagram { width: 14px; height: 16px; }
 
 /* Light/dark switch: sun and moon side by side, a square knob slides under
    the active one. The reveal clone is always light, so it pins the knob left. */
@@ -678,7 +665,7 @@ p { margin: 0; }
   gap: 2px;
   padding: 2px;
   border: 1px solid var(--tl-line);
-  border-radius: 4px;
+  border-radius: var(--tl-radius-sm);
   background: var(--tl-bg);
   cursor: pointer;
 }
@@ -688,7 +675,7 @@ p { margin: 0; }
   left: 2px;
   width: 24px;
   height: 24px;
-  border-radius: 2px;
+  border-radius: calc(var(--tl-radius-sm) - 3px);
   background: var(--tl-accent);
   transition: transform .3s ease;
 }
@@ -720,19 +707,9 @@ html .tl-skin-light .tl_theme_icon:last-of-type { stroke: var(--tl-muted); }
 }
 
 /* Home layout, after agenticcommerce.dev: a 12-column grid, sections that
-   open on a hairline rule with the heading right under it, muted labels
-   over body copy, and a soft accent glow behind the pricing. */
+   open on a light rule with the heading right under it, and muted labels
+   over body copy. */
 
-:root,
-.tl-skin-light {
-  --tl-mono: "Google Sans Code", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --tl-rule: #14202b;
-  --tl-glow: #deedfa;
-}
-html.tl-dark {
-  --tl-rule: #c3ccd5;
-  --tl-glow: #16304a;
-}
 
 .tl_grid {
   display: grid;
@@ -750,7 +727,7 @@ html.tl-dark {
   height: 0;
   margin: 0;
   border: 0;
-  border-top: 0.5px solid var(--tl-rule);
+  border-top: 1px solid var(--tl-line);
 }
 
 /* Phone menu: below 600px the links and language menu fold into a two-bar
@@ -767,7 +744,7 @@ html.tl-dark {
   margin-left: auto;
   padding: 0;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--tl-radius-sm);
   background: color-mix(in srgb, var(--tl-fg) 6%, var(--tl-bg));
   cursor: pointer;
 }
@@ -797,7 +774,6 @@ html.tl-dark {
 .tl_menu_link:hover {
   border-bottom: 2px solid currentColor;
   color: var(--tl-accent);
-  font-family: var(--tl-mono);
   font-size: 36px;
   font-weight: 500;
   line-height: 1;
@@ -926,13 +902,13 @@ html .tl-skin-light .tl_flow_art { background-image: var(--tl-art); }
    snapped to whole pixels */
 .tl_flow_join {
   display: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 1' preserveAspectRatio='none'%3E%3Crect x='6.4' width='7.2' height='1'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 1' preserveAspectRatio='none'%3E%3Crect x='6.4' width='7.2' height='1' fill='%23b4bec8'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
 }
 html.tl-dark .tl_flow_join {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 1' preserveAspectRatio='none'%3E%3Crect x='6.4' width='7.2' height='1' fill='%23eef2f6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 1' preserveAspectRatio='none'%3E%3Crect x='6.4' width='7.2' height='1' fill='%2344525f'/%3E%3C/svg%3E");
 }
 html .tl-skin-light .tl_flow_join {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 1' preserveAspectRatio='none'%3E%3Crect x='6.4' width='7.2' height='1'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 1' preserveAspectRatio='none'%3E%3Crect x='6.4' width='7.2' height='1' fill='%23b4bec8'/%3E%3C/svg%3E");
 }
 /* Narrow: centre the flow, and hang the tangle so its line sits on the
    flow's line. */
@@ -1084,16 +1060,10 @@ html .tl-skin-light .tl_flow_join {
   .tl_ac_feature .tl_ac_label { white-space: nowrap; }
 }
 
-/* Pricing band: a soft glow of the accent, faded out to the page colour at
-   the top and bottom so it never meets the page on a line. Plain gradients
-   only: masks and backdrop blur make the browser repaint slowly after the
-   tab comes back, which shows as blank areas while scrolling. */
+/* Pricing band: on the plain page background */
 .tl_band {
   margin: 0 0 88px;
   padding: 64px 0;
-  background:
-    linear-gradient(var(--tl-bg), transparent 30%, transparent 70%, var(--tl-bg)),
-    radial-gradient(90% 75% at 40% 40%, var(--tl-glow), transparent 100%);
 }
 @media (min-width: 768px) {
   .tl_band { margin-bottom: 136px; padding: 96px 0; }
@@ -1101,7 +1071,6 @@ html .tl-skin-light .tl_flow_join {
 .tl_band_title {
   margin-bottom: 24px;
   color: var(--tl-fg);
-  font-family: var(--tl-mono);
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -1109,19 +1078,19 @@ html .tl-skin-light .tl_flow_join {
   text-transform: uppercase;
 }
 
-/* The panel is see-through so the glow shows */
+/* Pricing panel */
 .tl_panel {
   padding: 32px 16px;
   border: 1px solid var(--tl-line);
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--tl-bg) 55%, transparent);
+  border-radius: var(--tl-radius);
+  background: var(--tl-bg);
   color: var(--tl-text);
 }
 @media (min-width: 768px) {
   .tl_panel { padding: 56px 32px; }
 }
 
-/* Three facts under the panel, as see-through cards over the glow */
+/* Three facts under the panel, as cards */
 .tl_band_cards {
   row-gap: 16px;
   margin-top: 32px;
@@ -1130,8 +1099,8 @@ html .tl-skin-light .tl_flow_join {
   grid-column: 1 / -1;
   padding: 24px;
   border: 1px solid var(--tl-line);
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--tl-bg) 60%, transparent);
+  border-radius: var(--tl-radius);
+  background: var(--tl-bg);
 }
 @media (min-width: 1024px) {
   .tl_band_card { grid-column: span 4; }
@@ -1148,7 +1117,6 @@ html .tl-skin-light .tl_flow_join {
   padding-bottom: 3px;
   border-bottom: 1px solid currentColor;
   color: var(--tl-accent);
-  font-family: var(--tl-mono);
   font-size: 15px;
   font-weight: 500;
   line-height: 1;
@@ -1158,7 +1126,7 @@ html .tl-skin-light .tl_flow_join {
 .tl_band_link:hover .tl_btn_arrow_icon { transform: translateX(3px); }
 
 /* Pricing page: a shorter hero, then Cloud and On-premise as tabs, each
-   with its own cards and feature table; no glow and no outer box */
+   with its own cards and feature table; no outer box */
 .tl_ac_hero_page { padding: 56px 0 32px; }
 @media (min-width: 1024px) {
   .tl_ac_hero_page { padding: 96px 0 48px; }
@@ -1332,7 +1300,7 @@ html .tl-skin-light .tl_flow_join {
 .tl_qa {
   max-width: 832px;
   padding: 24px 0;
-  border-top: 0.5px solid var(--tl-rule);
+  border-top: 1px solid var(--tl-line);
 }
 .tl_qa:first-child { padding-top: 0; border-top: 0; }
 @media (min-width: 1024px) {
