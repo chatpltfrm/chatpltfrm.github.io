@@ -23,18 +23,20 @@
     });
   });
 
-  // Essential allows at most 10 users and fades out above that, as on Stackfield
+  // Plans with a user cap (Free: 5, Essential: 10) fade out above it, as on Stackfield
   var usersSelect = document.getElementById('tl_users');
-  var essentialPlan = document.querySelector('[data-max-users]');
+  var cappedPlans = Array.prototype.slice.call(document.querySelectorAll('[data-max-users]'));
 
   var cloudPlans = document.getElementById('tl_plans_cloud');
   var largePlans = document.getElementById('tl_large');
   var billing = document.querySelector('.tl_billing');
 
-  function updateEssentialPlan() {
-    var isInactive = Number(usersSelect.value) > Number(essentialPlan.getAttribute('data-max-users'));
-    essentialPlan.classList.toggle('tl_plan_inactive', isInactive);
-    essentialPlan.querySelector('.tl_plan_limit').hidden = !isInactive;
+  function updatePlans() {
+    cappedPlans.forEach(function (plan) {
+      var isInactive = Number(usersSelect.value) > Number(plan.getAttribute('data-max-users'));
+      plan.classList.toggle('tl_plan_inactive', isInactive);
+      plan.querySelector('.tl_plan_limit').hidden = !isInactive;
+    });
 
     // "100+" swaps the plans for a contact box, as on Stackfield
     var isLarge = usersSelect.value === '100+';
@@ -46,8 +48,8 @@
   // Browsers may restore the previous choice on reload. The pricing page has
   // no user picker, only the billing switch.
   if (usersSelect) {
-    usersSelect.addEventListener('change', updateEssentialPlan);
-    updateEssentialPlan();
+    usersSelect.addEventListener('change', updatePlans);
+    updatePlans();
   }
 
   // Comparison groups fold open and shut. Without script every group stays
