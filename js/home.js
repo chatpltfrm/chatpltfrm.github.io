@@ -64,20 +64,32 @@
     });
   });
 
-  // Yearly / monthly billing switch: on means monthly
-  var billingSwitch = document.getElementById('tl_billing');
-  var yearlyOption = document.getElementById('tl_billing_yearly');
-  var monthlyOption = document.getElementById('tl_billing_monthly');
-  // Prices and their billing notes carry both texts, so the page's language decides the wording
+  // Billing period: monthly, quarterly, half-yearly or yearly, as a radio
+  // group (arrow keys move the choice). Prices and their billing notes carry
+  // one text per period, so the page's language decides the wording.
+  var periods = Array.prototype.slice.call(document.querySelectorAll('.tl_period'));
   var prices = Array.prototype.slice.call(document.querySelectorAll('[data-yearly]'));
 
-  billingSwitch.addEventListener('click', function () {
-    var isMonthly = billingSwitch.getAttribute('aria-checked') !== 'true';
-    billingSwitch.setAttribute('aria-checked', isMonthly ? 'true' : 'false');
-    yearlyOption.classList.toggle('tl_billing_option_active', !isMonthly);
-    monthlyOption.classList.toggle('tl_billing_option_active', isMonthly);
+  function selectPeriod(choice) {
+    var period = choice.getAttribute('data-period');
+    periods.forEach(function (other) {
+      var isChosen = other === choice;
+      other.setAttribute('aria-checked', isChosen ? 'true' : 'false');
+      other.tabIndex = isChosen ? 0 : -1;
+    });
     prices.forEach(function (price) {
-      price.textContent = price.getAttribute(isMonthly ? 'data-monthly' : 'data-yearly');
+      price.textContent = price.getAttribute('data-' + period);
+    });
+  }
+
+  periods.forEach(function (choice, index) {
+    choice.addEventListener('click', function () { selectPeriod(choice); });
+    choice.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      var next = periods[(index + (e.key === 'ArrowRight' ? 1 : periods.length - 1)) % periods.length];
+      selectPeriod(next);
+      next.focus();
     });
   });
 })();

@@ -88,11 +88,12 @@
           <div role="tabpanel" id="plan-cloud" aria-labelledby="tab-cloud">
             <div class="tl_compare_head">
               <h2 class="tl_ac_h2">Bandingkan semua fitur</h2>
-              <div class="tl_billing">
-                  <span class="tl_billing_option tl_billing_option_active" id="tl_billing_yearly">Tahunan (HEMAT 17%)</span>
-                  <button class="tl_switch" id="tl_billing" role="switch" aria-checked="false" aria-labelledby="tl_billing_monthly"></button>
-                  <span class="tl_billing_option" id="tl_billing_monthly">Bulanan</span>
-                </div>
+              <div class="tl_billing" role="radiogroup" aria-label="Periode pembayaran">
+                <button type="button" class="tl_period" role="radio" data-period="monthly" aria-checked="false" tabindex="-1">Bulanan</button>
+                <button type="button" class="tl_period" role="radio" data-period="quarterly" aria-checked="false" tabindex="-1">3 Bulanan</button>
+                <button type="button" class="tl_period" role="radio" data-period="half" aria-checked="false" tabindex="-1">6 Bulanan</button>
+                <button type="button" class="tl_period" role="radio" data-period="yearly" aria-checked="true" tabindex="0">Tahunan</button>
+              </div>
             </div>
             <div class="tl_compare_scroll">
           <table class="tl_compare tl_compare_two">
@@ -101,19 +102,19 @@
                 <th scope="col"><span class="tl_sr">Fitur</span></th>
                 <th scope="col">
                   <span class="tl_compare_name">Essential</span>
-                  <span class="tl_compare_price"><span class="tl_plan_currency">Rp</span><span data-yearly="75.000" data-monthly="90.000">75.000</span></span>
+                  <span class="tl_compare_price"><span class="tl_plan_currency">Rp</span><span data-monthly="90.000" data-quarterly="85.500" data-half="81.000" data-yearly="75.000">75.000</span></span>
                   <a href="https://app.telegraf.chat" class="tl_btn tl_btn_dark tl_btn_block tl_btn_small">Coba gratis 14 hari</a>
                 </th>
                 <th scope="col">
                   <span class="tl_compare_name">Business+</span>
-                  <span class="tl_compare_price"><span class="tl_plan_currency">Rp</span><span data-yearly="99.000" data-monthly="120.000">99.000</span></span>
+                  <span class="tl_compare_price"><span class="tl_plan_currency">Rp</span><span data-monthly="120.000" data-quarterly="114.000" data-half="108.000" data-yearly="99.000">99.000</span></span>
                   <a href="https://app.telegraf.chat" class="tl_btn tl_btn_dark tl_btn_block tl_btn_small">Coba gratis 14 hari</a>
                 </th>
               </tr>
             </thead>
             <tbody>
               <tr class="tl_compare_group"><th colspan="3" scope="colgroup"><button type="button" class="tl_compare_toggle" aria-expanded="true"><svg class="tl_compare_chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5"/></svg>Paket</button></th></tr>
-              <tr><th scope="row">Pembayaran</th><td>Tahunan atau bulanan</td><td>Tahunan atau bulanan</td></tr>
+              <tr><th scope="row">Pembayaran</th><td>Bulanan, 3 bulan, 6 bulan, atau tahunan</td><td>Bulanan, 3 bulan, 6 bulan, atau tahunan</td></tr>
               <tr><th scope="row">Jumlah pengguna</th><td>Maks. 10</td><td>Tanpa batas</td></tr>
               <tr><th scope="row">Jumlah tim</th><td>Maks. 3</td><td>Tanpa batas</td></tr>
               <tr><th scope="row">Coba gratis 14 hari</th><td><span class="tl_mark tl_mark_yes" aria-label="Termasuk"></span></td><td><span class="tl_mark tl_mark_yes" aria-label="Termasuk"></span></td></tr>

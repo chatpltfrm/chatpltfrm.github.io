@@ -309,6 +309,21 @@ p { margin: 0; }
 
 /* Certification status list */
 
+/* Partner line: a small note just above the rule that opens the
+   certifications, left-aligned with the section heading, so it reads as its
+   own credential and PSE stays the list's first item */
+.tl_partner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 24px;
+  color: var(--tl-fg);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+}
+.tl_partner_logo { flex: none; width: 18px; height: 12px; }
+
 .tl_status {
   margin: 0;
   padding: 0;
@@ -423,43 +438,41 @@ p { margin: 0; }
   outline: none;
   box-shadow: 0 0 0 3px var(--tl-accent-soft);
 }
+/* Billing period: four options in a soft track, the chosen one lifted out
+   as a card. The track is the user picker's 36px height and corners. */
 .tl_billing {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 14px;
-  line-height: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  height: 36px;
+  padding: 3px;
+  border: 1px solid var(--tl-line);
+  border-radius: var(--tl-radius-sm);
+  background: var(--tl-bg-soft);
 }
-.tl_billing_option { color: var(--tl-muted); }
-.tl_billing_option_active {
-  color: var(--tl-fg);
-  font-weight: 600;
-}
-.tl_switch {
+.tl_period {
   position: relative;
-  flex: none;
-  width: 44px;
-  height: 24px;
-  padding: 0;
-  border: 0;
-  border-radius: 12px;
-  background: var(--tl-line);
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: calc(var(--tl-radius-sm) - 3px);
+  background: none;
+  color: var(--tl-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
   cursor: pointer;
 }
-.tl_switch::after {
-  content: "";
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-  transition: transform .2s ease;
+.tl_period:hover { color: var(--tl-fg); }
+.tl_period[aria-checked="true"] {
+  border-color: var(--tl-line);
+  background: var(--tl-surface);
+  box-shadow: 0 1px 2px rgba(20, 32, 43, 0.06);
+  color: var(--tl-fg);
 }
-.tl_switch[aria-checked="true"] { background: var(--tl-accent); }
-.tl_switch[aria-checked="true"]::after { transform: translateX(20px); }
+@media (min-width: 640px) {
+  .tl_period { padding: 0 16px; }
+}
 .tl_plans[hidden] { display: none; }
 .tl_plans {
   display: grid;
