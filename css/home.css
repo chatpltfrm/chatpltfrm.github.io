@@ -882,7 +882,8 @@ html .tl-skin-light .tl_theme_icon:last-of-type { stroke: var(--tl-muted); }
   /* the flow spans 1.3611 art widths, so it sets the cap on narrow screens */
   --tl-flow-art: min(calc((100vw - 32px) / 1.3611), 400px);
   overflow-x: clip;
-  padding: 24px 0 88px;
+  /* a generous blank stretch after the hero before the next section starts */
+  padding: 24px 0 280px;
 }
 .tl_flow_grid {
   display: grid;
@@ -943,12 +944,27 @@ html .tl-skin-light .tl_flow_join {
   background-position: bottom;
 }
 .tl_flow_after { margin: 40px 0; }
+/* The campaign hashtag leads into the sentence under "…jadi": spaced off
+   the heading, tight to the line it introduces. Set like the site's other
+   small labels but in the brand blue and in its own camel case. */
+.tl_flow_tag {
+  margin-top: 24px;
+  color: var(--tl-accent);
+  font-family: var(--tl-mono);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.tl_flow_tag + .tl_flow_lead { margin-top: 4px; }
 @media (min-width: 640px) {
   .tl_flow_title { font-size: 56px; line-height: 60px; }
   .tl_flow_lead { font-size: 18px; line-height: 28px; }
 }
 @media (min-width: 768px) {
-  .tl_flow { --tl-flow-art: min(calc((100vw - 64px) / 1.3611), 400px); }
+  .tl_flow {
+    --tl-flow-art: min(calc((100vw - 64px) / 1.3611), 400px);
+    padding-bottom: 400px;
+  }
 }
 /* Wide: copy on the left, art on the right. The heading is centred on the
    tangle and "…into this." lines up with the first card of the flow (0.578
@@ -968,7 +984,7 @@ html .tl-skin-light .tl_flow_join {
     --tl-flow-shift: clamp(0px,
       max(48px, (100vw - 1312px) / 2 + 48px) - var(--tl-flow-art) * 0.1973,
       var(--tl-flow-art) * 0.0609);
-    padding: clamp(56px, calc(50vh - 88px - var(--tl-flow-art) * 0.496), 320px) 0 136px;
+    padding: clamp(56px, calc(50vh - 88px - var(--tl-flow-art) * 0.496), 320px) 0 600px;
   }
   .tl_flow_grid {
     grid-template-columns: minmax(0, 1fr) var(--tl-flow-art);
