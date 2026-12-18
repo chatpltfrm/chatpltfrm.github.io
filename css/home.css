@@ -940,7 +940,7 @@ html .tl-skin-light .tl_flow_art { background-image: var(--tl-art); }
   }
   .tl_flow_grid {
     grid-template-columns: minmax(0, 1fr) var(--tl-flow-art);
-    grid-template-rows: auto auto 1fr;
+    grid-template-rows: auto 1fr auto auto 1fr;
     column-gap: 96px;
   }
   .tl_flow_title { font-size: 64px; line-height: 68px; }
@@ -954,16 +954,16 @@ html .tl-skin-light .tl_flow_art { background-image: var(--tl-art); }
   }
   .tl_flow_art_before { grid-row: 1; margin: 64px 0 0; aspect-ratio: 1232 / 1221.7; }
   .tl_flow_art_after {
-    grid-row: 2 / 4;
+    grid-row: 2 / 6;
     margin-left: calc(var(--tl-flow-art) * -0.1638);
-    aspect-ratio: 1083 / 1260;
+    aspect-ratio: 1083 / 990;
   }
   .tl_flow_after {
     grid-column: 1;
-    grid-row: 2;
-    margin: calc(var(--tl-flow-art) * 0.578 - 10px) 0 0;
+    grid-row: 3;
+    margin: 0;
   }
-  .tl_flow_actions { grid-column: 1; grid-row: 3; align-self: start; }
+  .tl_flow_actions { grid-column: 1; grid-row: 4; align-self: start; }
 }
 @media (min-width: 1280px) {
   .tl_flow_title { font-size: 80px; line-height: 84px; }
